@@ -28,4 +28,4 @@ Polestar beslutar med motivering. Alla ser historiken, och teamledaren ser beslu
 - **Teamledare:** ser allt, godkänner stora belopp och ser statistiken.
 
 ## Del B – Bygg och leverera
-Kommer vecka 50.
+Kommer nästa vecka 
