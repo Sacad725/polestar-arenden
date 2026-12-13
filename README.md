@@ -20,7 +20,7 @@ Polestar beslutar med motivering. Alla ser historiken, och teamledaren ser beslu
 | Skärmdumpar av GitHub Project | [docs/board/](docs/board/) |
 
 - **Klickbar prototyp:** https://sacad725.github.io/polestar-arenden/docs/05-design/prototyp/
-- **GitHub Project:** TODO (länk)
+- **GitHub Project:** https://github.com/users/Sacad725/projects/6
 
 ## Roller
 - **Verkstad:** skapar ärenden och ser bara sina egna.
@@ -28,4 +28,4 @@ Polestar beslutar med motivering. Alla ser historiken, och teamledaren ser beslu
 - **Teamledare:** ser allt, godkänner stora belopp och ser statistiken.
 
 ## Del B – Bygg och leverera
-Kommer nästa vecka 
+Kommer vecka 51.
