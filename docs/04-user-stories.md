@@ -10,30 +10,30 @@ Dessutom finns det som behövs för att det ska vara säkert (fråga 6).
 
 "Vy" = vyn i [wireframes och prototyp](05-design/README.md).
 
-| Id | Epic | Story (kort) | Roll | Prio | Size | Use case | Vy |
-|---|---|---|---|---|---|---|---|
-| US-1.1 | E1 Ärenden | Skapa ärende | Verkstad | Must | M | UC-1 | Vy 3 |
-| US-1.2 | E1 Ärenden | Se mina ärenden och status | Verkstad | Must | S | UC-7 | Vy 2 |
-| US-1.3 | E1 Ärenden | Markera att bilen står kvar | Verkstad | Must | XS | UC-1 | Vy 3 |
-| US-1.4 | E1 Ärenden | Komplettera ärende | Verkstad | Must | M | UC-4 | Vy 8 |
-| US-1.5 | E1 Ärenden | Se beslut och motivering | Verkstad | Must | S | UC-7 | Vy 4 |
-| US-1.6 | E1 Ärenden | Bifoga bilder | Verkstad | Could | L | UC-1 | Vy 3 |
-| US-2.1 | E2 Handläggning | Se kön i rätt ordning | Handläggare | Must | S | UC-2 | Vy 5 |
-| US-2.2 | E2 Handläggning | Ta ett ärende | Handläggare | Must | S | UC-2 | Vy 5 |
-| US-2.3 | E2 Handläggning | Besluta med motivering | Handläggare | Must | M | UC-3 | Vy 6 |
-| US-2.4 | E2 Handläggning | Begära komplettering | Handläggare | Must | S | UC-4 | Vy 6 |
-| US-2.5 | E2 Handläggning | Ändra typ garanti/goodwill | Handläggare | Should | XS | UC-3 | Vy 6 |
-| US-2.6 | E2 Handläggning | Varning för goodwill-riktlinjen | Handläggare | Should | S | UC-3 | Vy 6 |
-| US-2.7 | E2 Handläggning | Ändra ett taget beslut | Handläggare | Won't | – | – | – |
-| US-3.1 | E3 Uppföljning | Se beslutstid | Teamledare | Must | M | UC-5 | Vy 7 |
-| US-3.2 | E3 Uppföljning | Historik: vem gjorde vad och när | Alla | Must | M | UC-7 | Vy 4 |
-| US-3.3 | E3 Uppföljning | Antal ärenden per verkstad | Teamledare | Should | S | UC-5 | Vy 7 |
-| US-3.4 | E3 Uppföljning | Samma fel på samma modell | Teamledare | Could | M | UC-5 | Vy 7 |
-| US-3.5 | E3 Uppföljning | Beslutstid per handläggare | Teamledare | Should | S | UC-5 | Vy 7 |
-| US-3.6 | E3 Uppföljning | Godkänna stort belopp | Teamledare | Should | M | UC-6 | Vy 9 |
-| US-4.1 | E4 Inloggning och säkerhet | Logga in med roll | Alla | Must | M | UC-0 | Vy 1 |
-| US-4.2 | E4 Inloggning och säkerhet | Betalning av beslut | – | Won't | – | – | – |
-| US-4.3 | E4 Inloggning och säkerhet | Bilägaren loggar in | – | Won't | – | – | – |
+| Id | Epic | Story (kort) | Roll | Prio | Size | Use case | Vy | Issue |
+|---|---|---|---|---|---|---|---|---|
+| US-1.1 | E1 Ärenden | Skapa ärende | Verkstad | Must | M | UC-1 | Vy 3 | [#6](https://github.com/Sacad725/polestar-arenden/issues/6) |
+| US-1.2 | E1 Ärenden | Se mina ärenden och status | Verkstad | Must | S | UC-7 | Vy 2 | [#7](https://github.com/Sacad725/polestar-arenden/issues/7) |
+| US-1.3 | E1 Ärenden | Markera att bilen står kvar | Verkstad | Must | XS | UC-1 | Vy 3 | [#8](https://github.com/Sacad725/polestar-arenden/issues/8) |
+| US-1.4 | E1 Ärenden | Komplettera ärende | Verkstad | Must | M | UC-4 | Vy 8 | [#9](https://github.com/Sacad725/polestar-arenden/issues/9) |
+| US-1.5 | E1 Ärenden | Se beslut och motivering | Verkstad | Must | S | UC-7 | Vy 4 | [#10](https://github.com/Sacad725/polestar-arenden/issues/10) |
+| US-1.6 | E1 Ärenden | Bifoga bilder | Verkstad | Could | L | UC-1 | Vy 3 | [#11](https://github.com/Sacad725/polestar-arenden/issues/11) |
+| US-2.1 | E2 Handläggning | Se kön i rätt ordning | Handläggare | Must | S | UC-2 | Vy 5 | [#12](https://github.com/Sacad725/polestar-arenden/issues/12) |
+| US-2.2 | E2 Handläggning | Ta ett ärende | Handläggare | Must | S | UC-2 | Vy 5 | [#13](https://github.com/Sacad725/polestar-arenden/issues/13) |
+| US-2.3 | E2 Handläggning | Besluta med motivering | Handläggare | Must | M | UC-3 | Vy 6 | [#14](https://github.com/Sacad725/polestar-arenden/issues/14) |
+| US-2.4 | E2 Handläggning | Begära komplettering | Handläggare | Must | S | UC-4 | Vy 6 | [#15](https://github.com/Sacad725/polestar-arenden/issues/15) |
+| US-2.5 | E2 Handläggning | Ändra typ garanti/goodwill | Handläggare | Should | XS | UC-3 | Vy 6 | [#16](https://github.com/Sacad725/polestar-arenden/issues/16) |
+| US-2.6 | E2 Handläggning | Varning för goodwill-riktlinjen | Handläggare | Should | S | UC-3 | Vy 6 | [#17](https://github.com/Sacad725/polestar-arenden/issues/17) |
+| US-2.7 | E2 Handläggning | Ändra ett taget beslut | Handläggare | Won't | S | – | – | [#18](https://github.com/Sacad725/polestar-arenden/issues/18) |
+| US-3.1 | E3 Uppföljning | Se beslutstid | Teamledare | Must | M | UC-5 | Vy 7 | [#19](https://github.com/Sacad725/polestar-arenden/issues/19) |
+| US-3.2 | E3 Uppföljning | Historik: vem gjorde vad och när | Alla | Must | M | UC-7 | Vy 4 | [#20](https://github.com/Sacad725/polestar-arenden/issues/20) |
+| US-3.3 | E3 Uppföljning | Antal ärenden per verkstad | Teamledare | Should | S | UC-5 | Vy 7 | [#21](https://github.com/Sacad725/polestar-arenden/issues/21) |
+| US-3.4 | E3 Uppföljning | Samma fel på samma modell | Teamledare | Could | M | UC-5 | Vy 7 | [#22](https://github.com/Sacad725/polestar-arenden/issues/22) |
+| US-3.5 | E3 Uppföljning | Beslutstid per handläggare | Teamledare | Should | S | UC-5 | Vy 7 | [#23](https://github.com/Sacad725/polestar-arenden/issues/23) |
+| US-3.6 | E3 Uppföljning | Godkänna stort belopp | Teamledare | Should | M | UC-6 | Vy 9 | [#24](https://github.com/Sacad725/polestar-arenden/issues/24) |
+| US-4.1 | E4 Inloggning och säkerhet | Logga in med roll | Alla | Must | M | UC-0 | Vy 1 | [#25](https://github.com/Sacad725/polestar-arenden/issues/25) |
+| US-4.2 | E4 Inloggning och säkerhet | Betalning av beslut | Alla | Won't | L | – | – | [#26](https://github.com/Sacad725/polestar-arenden/issues/26) |
+| US-4.3 | E4 Inloggning och säkerhet | Bilägaren loggar in | Alla | Won't | L | – | – | [#27](https://github.com/Sacad725/polestar-arenden/issues/27) |
 
 Missbruksberättelserna (MB-1 till MB-6) hör till epic **E4 Inloggning och säkerhet**.
 

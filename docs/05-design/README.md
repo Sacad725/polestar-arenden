@@ -1,7 +1,7 @@
 # 05 – Design
 
 ## Skisser
-Mina skisser på papper:
+Mina skisser (verkstad, handläggare och teamledare):
 
 ![Skiss 1](skisser/skiss-1.jpg)
 ![Skiss 2](skisser/skiss-2.jpg)
