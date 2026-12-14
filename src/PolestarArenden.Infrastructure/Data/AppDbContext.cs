@@ -13,6 +13,7 @@ public class AppDbContext : DbContext
     public DbSet<User> Users => Set<User>();
     public DbSet<ClaimCase> ClaimCases => Set<ClaimCase>();
     public DbSet<CaseEvent> CaseEvents => Set<CaseEvent>();
+    public DbSet<Decision> Decisions => Set<Decision>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -53,6 +54,7 @@ public class AppDbContext : DbContext
             e.HasOne(c => c.CreatedBy).WithMany().HasForeignKey(c => c.CreatedById).OnDelete(DeleteBehavior.Restrict);
             e.HasOne(c => c.AssignedTo).WithMany().HasForeignKey(c => c.AssignedToId).OnDelete(DeleteBehavior.Restrict);
             e.HasMany(c => c.Events).WithOne().HasForeignKey(ev => ev.CaseId).OnDelete(DeleteBehavior.Restrict);
+            e.HasOne(c => c.Decision).WithOne().HasForeignKey<Decision>(d => d.CaseId).OnDelete(DeleteBehavior.Restrict);
         });
 
         modelBuilder.Entity<CaseEvent>(e =>
@@ -62,6 +64,15 @@ public class AppDbContext : DbContext
             e.Property(ev => ev.ToStatus).HasConversion<string>().HasMaxLength(30);
             e.Property(ev => ev.Comment).HasMaxLength(2000);
             e.HasOne(ev => ev.User).WithMany().HasForeignKey(ev => ev.UserId).OnDelete(DeleteBehavior.Restrict);
+        });
+
+        modelBuilder.Entity<Decision>(e =>
+        {
+            e.HasIndex(d => d.CaseId).IsUnique();
+            e.Property(d => d.Outcome).HasConversion<string>().HasMaxLength(30);
+            e.Property(d => d.ApprovedAmount).HasPrecision(12, 2);
+            e.Property(d => d.Motivation).HasMaxLength(2000).IsRequired();
+            e.HasOne(d => d.DecidedBy).WithMany().HasForeignKey(d => d.DecidedById).OnDelete(DeleteBehavior.Restrict);
         });
     }
 }

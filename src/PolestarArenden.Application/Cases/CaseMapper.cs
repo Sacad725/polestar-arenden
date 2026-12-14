@@ -30,5 +30,11 @@ public static class CaseMapper
         c.ProposedType.ToString(),
         c.CarStaysAtWorkshop,
         c.Status.ToString(),
-        c.SubmittedAt);
+        c.SubmittedAt,
+        c.Decision == null ? null : new DecisionDto(
+            c.Decision.Outcome.ToString(),
+            c.Decision.ApprovedAmount,
+            c.Decision.Motivation,
+            c.Decision.DecidedBy?.Name ?? "",
+            c.Decision.DecidedAt));
 }

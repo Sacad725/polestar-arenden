@@ -18,6 +18,7 @@ public class CaseRepository : ICaseRepository
             .Include(c => c.Workshop)
             .Include(c => c.CreatedBy)
             .Include(c => c.AssignedTo)
+            .Include(c => c.Decision).ThenInclude(d => d!.DecidedBy)
             .Include(c => c.Events.OrderBy(ev => ev.CreatedAt)).ThenInclude(ev => ev.User)
             .FirstOrDefaultAsync(c => c.Id == id);
 

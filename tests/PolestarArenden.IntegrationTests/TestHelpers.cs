@@ -40,3 +40,26 @@ public static class CaseTestData
         ["proposedType"] = "Warranty",
     };
 }
+
+public static class CaseFlow
+{
+    // Johan skapar ett ärende. Returnerar id.
+    public static async Task<int> CreateCaseAsync(this TestApiFactory factory, decimal cost = 8500)
+    {
+        var johan = await factory.LoginAsync(TestHelpers.Johan);
+        var body = CaseTestData.ValidCase();
+        body["estimatedCost"] = cost;
+        var response = await johan.PostAsJsonAsync("/api/cases", body);
+        response.EnsureSuccessStatusCode();
+        return (await response.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("id").GetInt32();
+    }
+
+    // Johan skapar ett ärende och Aisha tar det. Returnerar id och Aishas klient.
+    public static async Task<(int Id, HttpClient Aisha)> CreateAssignedCaseAsync(this TestApiFactory factory)
+    {
+        var id = await factory.CreateCaseAsync();
+        var aisha = await factory.LoginAsync(TestHelpers.Aisha);
+        (await aisha.PostAsync($"/api/cases/{id}/assign", null)).EnsureSuccessStatusCode();
+        return (id, aisha);
+    }
+}

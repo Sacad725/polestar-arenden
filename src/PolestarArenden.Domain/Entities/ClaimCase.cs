@@ -30,6 +30,7 @@ public class ClaimCase
     public CaseStatus Status { get; set; }
     public DateTime SubmittedAt { get; set; }
 
+    public Decision? Decision { get; set; }
     public List<CaseEvent> Events { get; set; } = new();
 
     // Verkstaden skickar in ett nytt ärende (US-1.1).
@@ -67,6 +68,50 @@ public class ClaimCase
 
         AssignedToId = handlerId;
         AddEvent(handlerId, EventType.Assigned, CaseStatus.InProgress, null, now);
+    }
+
+
+    // US-2.3 Besluta med motivering. Kontrollerna följer acceptanskriterierna och MB-4.
+    public void Decide(int handlerId, DecisionOutcome outcome, decimal? approvedAmount, string? motivation, DateTime now)
+    {
+        if (Status == CaseStatus.Decided)
+        {
+            throw new ConflictException("Ärendet är redan beslutat");
+        }
+        if (AssignedToId != handlerId)
+        {
+            throw new ForbiddenException("Bara den ansvariga handläggaren kan besluta");
+        }
+        if (Status != CaseStatus.InProgress)
+        {
+            throw new ConflictException("Ärendet kan inte beslutas när det väntar på verkstaden");
+        }
+        if (string.IsNullOrWhiteSpace(motivation))
+        {
+            throw new ValidationException("Motivation", "Motivering måste fyllas i");
+        }
+        if (outcome == DecisionOutcome.PartiallyApproved)
+        {
+            if (approvedAmount == null)
+            {
+                throw new ValidationException("ApprovedAmount", "Belopp måste fyllas i vid delvis godkänt");
+            }
+            if (approvedAmount <= 0 || approvedAmount > EstimatedCost)
+            {
+                throw new ValidationException("ApprovedAmount", "Beloppet måste vara större än 0 och högst den uppskattade kostnaden");
+            }
+        }
+
+        FinalType = ProposedType;
+        Decision = new Decision
+        {
+            Outcome = outcome,
+            ApprovedAmount = outcome == DecisionOutcome.PartiallyApproved ? approvedAmount : null,
+            Motivation = motivation.Trim(),
+            DecidedById = handlerId,
+            DecidedAt = now,
+        };
+        AddEvent(handlerId, EventType.Decided, CaseStatus.Decided, null, now);
     }
 
     // Byter status och sparar alltid en händelse: vem, när, från och till.
