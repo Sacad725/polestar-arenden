@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router'
 import { api, errorMessage } from '../api'
 import { useUser } from '../auth'
 import StatusBadge from '../components/StatusBadge'
-import { formatDate, typeNames, type CaseListItem } from '../types'
+import { formatDate, outcomeNames, typeNames, type CaseListItem } from '../types'
 
 // Vy 2 – Mina ärenden (US-1.2)
 function MyCasesPage() {
@@ -40,7 +40,10 @@ function MyCasesPage() {
                 <td>{c.caseNumber}</td>
                 <td>{c.carModel}</td>
                 <td>{typeNames[c.proposedType]}</td>
-                <td><StatusBadge status={c.status} role={user.role} /></td>
+                <td>
+                  <StatusBadge status={c.status} role={user.role} />
+                  {c.decisionOutcome && ` ${outcomeNames[c.decisionOutcome]}`}
+                </td>
                 <td>{formatDate(c.submittedAt)}</td>
               </tr>
             ))}

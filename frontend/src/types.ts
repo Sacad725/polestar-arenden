@@ -77,6 +77,7 @@ export interface CaseListItem {
   infoRequest: string | null
   assignedToName: string | null
   submittedAt: string
+  decisionOutcome: DecisionOutcome | null
 }
 
 // "2 tim" eller "3 dagar" sedan ärendet skickades in.

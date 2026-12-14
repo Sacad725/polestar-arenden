@@ -26,6 +26,7 @@ public class CaseRepository : ICaseRepository
         _db.ClaimCases
             .Include(c => c.Workshop)
             .Include(c => c.AssignedTo)
+            .Include(c => c.Decision)
             .Where(c => workshopId == null || c.WorkshopId == workshopId)
             .ToListAsync();
 

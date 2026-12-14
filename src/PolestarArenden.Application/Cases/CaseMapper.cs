@@ -13,7 +13,8 @@ public static class CaseMapper
         c.Status.ToString(),
         c.CarStaysAtWorkshop,
         c.AssignedTo?.Name,
-        c.SubmittedAt);
+        c.SubmittedAt,
+        c.Decision?.Outcome.ToString());
 
     public static CaseDto ToDto(ClaimCase c) => new(
         c.Id,
