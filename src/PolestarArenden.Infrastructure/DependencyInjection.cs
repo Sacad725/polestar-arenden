@@ -1,0 +1,34 @@
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using PolestarArenden.Application.Auth;
+using PolestarArenden.Infrastructure.Auth;
+using PolestarArenden.Infrastructure.Data;
+
+namespace PolestarArenden.Infrastructure;
+
+public static class DependencyInjection
+{
+    public static IServiceCollection AddInfrastructure(this IServiceCollection services, IConfiguration config)
+    {
+        var provider = config["Database:Provider"] ?? "Sqlite";
+        var connectionString = config.GetConnectionString("Default") ?? "Data Source=polestar.db";
+
+        if (provider == "Postgres")
+        {
+            services.AddDbContext<AppDbContext, PostgresAppDbContext>(o => o.UseNpgsql(connectionString));
+        }
+        else
+        {
+            services.AddDbContext<AppDbContext, SqliteAppDbContext>(o => o.UseSqlite(connectionString));
+        }
+
+        services.Configure<JwtOptions>(config.GetSection("Jwt"));
+        services.AddScoped<IUserRepository, UserRepository>();
+        services.AddSingleton<IPasswordService, PasswordService>();
+        services.AddSingleton<ITokenService, JwtTokenService>();
+        services.AddScoped<AuthService>();
+
+        return services;
+    }
+}

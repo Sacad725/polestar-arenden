@@ -21,6 +21,7 @@ erDiagram
     USER {
         int Id PK
         string Email
+        string Name
         string PasswordHash
         string Role "Workshop | Handler | TeamLead"
         int WorkshopId FK "bara för Workshop"
