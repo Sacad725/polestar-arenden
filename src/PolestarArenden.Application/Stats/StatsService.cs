@@ -31,4 +31,25 @@ public class StatsService
             all.Count,
             all.Count == 0 ? null : Math.Round(sentBack / (double)all.Count, 3));
     }
+
+    // US-3.5 Beslutstid per handläggare.
+    public async Task<List<HandlerStatsDto>> GetPerHandlerAsync()
+    {
+        var decided = (await _cases.ListWithEventsAsync())
+            .Where(c => c.Status == CaseStatus.Decided && c.Decision?.DecidedBy != null);
+
+        return decided
+            .GroupBy(c => c.Decision!.DecidedBy!.Name)
+            .Select(g =>
+            {
+                var times = g.Select(c => DecisionTimeCalculator.WorkingDays(c.Events)).ToList();
+                return new HandlerStatsDto(
+                    g.Key,
+                    times.Count,
+                    Math.Round(times.Average(), 2),
+                    Math.Round(times.Count(t => t <= DecisionTimeCalculator.GoalDays) / (double)times.Count, 3));
+            })
+            .OrderBy(h => h.HandlerName)
+            .ToList();
+    }
 }

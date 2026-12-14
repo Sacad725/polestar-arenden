@@ -9,3 +9,6 @@ public record DecisionTimeStatsDto(
     double GoalDays,
     int SubmittedCount,
     double? ShareSentBackForInfo);
+
+// US-3.5 Beslutstid per handläggare. Bara teamledaren ser den (kundsvar 10, MB-5).
+public record HandlerStatsDto(string HandlerName, int DecidedCount, double AverageDays, double ShareWithinGoal);

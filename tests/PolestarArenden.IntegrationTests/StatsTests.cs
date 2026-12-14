@@ -53,3 +53,40 @@ public class StatsTests : IClassFixture<TestApiFactory>
         Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
     }
 }
+
+// US-3.5 Beslutstid per handläggare och MB-5
+public class PerHandlerStatsTests : IClassFixture<TestApiFactory>
+{
+    private readonly TestApiFactory _factory;
+
+    public PerHandlerStatsTests(TestApiFactory factory)
+    {
+        _factory = factory;
+    }
+
+    [Fact]
+    public async Task Teamledaren_ser_beslutstid_per_handlaggare()
+    {
+        var charlie = await _factory.LoginAsync(TestHelpers.Charlie);
+
+        var response = await charlie.GetAsync("/api/stats/per-handler");
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        var list = await response.Content.ReadFromJsonAsync<List<JsonElement>>();
+        Assert.Contains(list!, h => h.GetProperty("handlerName").GetString() == "Aisha Hassan");
+    }
+
+    // MB-5 (och MB-3 för verkstad)
+    [Theory]
+    [InlineData(TestHelpers.Aisha)]
+    [InlineData(TestHelpers.Omar)]
+    [InlineData(TestHelpers.Johan)]
+    public async Task Handlaggare_och_verkstad_far_403(string email)
+    {
+        var client = await _factory.LoginAsync(email);
+
+        var response = await client.GetAsync("/api/stats/per-handler");
+
+        Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);
+    }
+}

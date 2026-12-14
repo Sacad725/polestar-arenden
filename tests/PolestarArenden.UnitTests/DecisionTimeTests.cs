@@ -84,3 +84,33 @@ public class DecisionTimeTests
         Assert.Equal(0.25, stats.ShareSentBackForInfo);
     }
 }
+
+// US-3.5 Beslutstid per handläggare
+public class PerHandlerStatsTests
+{
+    [Fact]
+    public async Task Beslutstid_raknas_per_handlaggare()
+    {
+        var repo = new FakeCaseRepository();
+        var monday = new DateTime(2026, 12, 14, 8, 0, 0, DateTimeKind.Utc);
+        var aisha = new User { Id = 3, Name = "Aisha Hassan" };
+        var omar = new User { Id = 4, Name = "Omar Nilsson" };
+        foreach (var (handler, hours) in new[] { (aisha, 12), (aisha, 36), (omar, 72) })
+        {
+            var claim = ClaimCase.Submit(1, 1, "TESTVIN0000000099", "Modell 2", new DateOnly(2022, 5, 10),
+                45000, "Fel", 8500, ClaimType.Warranty, false, monday);
+            claim.Assign(handler.Id, monday);
+            claim.Decide(handler.Id, DecisionOutcome.Approved, null, "Ok.", monday.AddHours(hours));
+            claim.Decision!.DecidedBy = handler;
+            await repo.AddAsync(claim);
+        }
+
+        var stats = await new StatsService(repo).GetPerHandlerAsync();
+
+        Assert.Equal(["Aisha Hassan", "Omar Nilsson"], stats.Select(s => s.HandlerName));
+        Assert.Equal(1.0, stats[0].AverageDays);   // (0,5 + 1,5) / 2
+        Assert.Equal(1.0, stats[0].ShareWithinGoal);
+        Assert.Equal(3.0, stats[1].AverageDays);
+        Assert.Equal(0.0, stats[1].ShareWithinGoal);
+    }
+}
