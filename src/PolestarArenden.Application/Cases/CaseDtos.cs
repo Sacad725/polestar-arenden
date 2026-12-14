@@ -52,3 +52,15 @@ public record CaseDto(
     bool CarStaysAtWorkshop,
     string Status,
     DateTime SubmittedAt);
+
+// En rad i listan över ärenden (US-1.2).
+public record CaseListItemDto(
+    int Id,
+    string CaseNumber,
+    string WorkshopName,
+    string CarModel,
+    string ProposedType,
+    string Status,
+    bool CarStaysAtWorkshop,
+    string? AssignedToName,
+    DateTime SubmittedAt);

@@ -4,6 +4,17 @@ namespace PolestarArenden.Application.Cases;
 
 public static class CaseMapper
 {
+    public static CaseListItemDto ToListItem(ClaimCase c) => new(
+        c.Id,
+        c.CaseNumber,
+        c.Workshop?.Name ?? "",
+        c.CarModel,
+        c.ProposedType.ToString(),
+        c.Status.ToString(),
+        c.CarStaysAtWorkshop,
+        c.AssignedTo?.Name,
+        c.SubmittedAt);
+
     public static CaseDto ToDto(ClaimCase c) => new(
         c.Id,
         c.CaseNumber,
