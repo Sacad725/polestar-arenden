@@ -17,7 +17,8 @@ public class CasesController : ControllerBase
 
     // US-1.2 Lista ärenden. Verkstad får bara sina egna.
     [HttpGet]
-    public async Task<IActionResult> List() => Ok(await _cases.ListAsync(User.ToCurrentUser()));
+    public async Task<IActionResult> List([FromQuery] bool mine = false) =>
+        Ok(await _cases.ListAsync(User.ToCurrentUser(), mine));
 
     // US-1.1 Skapa ärende. Bara verkstad, andra roller får 403.
     [HttpPost]
@@ -27,4 +28,9 @@ public class CasesController : ControllerBase
         var created = await _cases.CreateAsync(User.ToCurrentUser(), request);
         return StatusCode(StatusCodes.Status201Created, created);
     }
+
+    // US-2.2 Ta ett ärende. Bara handläggare.
+    [HttpPost("{id:int}/assign")]
+    [Authorize(Roles = "Handler")]
+    public async Task<IActionResult> Assign(int id) => Ok(await _cases.AssignAsync(User.ToCurrentUser(), id));
 }

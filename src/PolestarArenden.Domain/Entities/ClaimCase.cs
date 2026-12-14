@@ -1,3 +1,5 @@
+using PolestarArenden.Domain.Exceptions;
+
 namespace PolestarArenden.Domain.Entities;
 
 // Ett ärende om garanti eller goodwill från en verkstad.
@@ -52,6 +54,19 @@ public class ClaimCase
         };
         claim.AddEvent(userId, EventType.Created, CaseStatus.Submitted, null, now);
         return claim;
+    }
+
+
+    // US-2.2 Handläggaren tar ärendet och blir ansvarig.
+    public void Assign(int handlerId, DateTime now)
+    {
+        if (AssignedToId != null || Status != CaseStatus.Submitted)
+        {
+            throw new ConflictException("Ärendet är redan taget");
+        }
+
+        AssignedToId = handlerId;
+        AddEvent(handlerId, EventType.Assigned, CaseStatus.InProgress, null, now);
     }
 
     // Byter status och sparar alltid en händelse: vem, när, från och till.
