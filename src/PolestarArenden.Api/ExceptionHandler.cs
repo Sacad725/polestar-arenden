@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using PolestarArenden.Domain.Exceptions;
 
 namespace PolestarArenden.Api;
@@ -26,6 +27,7 @@ public class ExceptionHandler : IExceptionHandler
             NotFoundException => new ProblemDetails { Status = StatusCodes.Status404NotFound, Title = exception.Message },
             ForbiddenException => new ProblemDetails { Status = StatusCodes.Status403Forbidden, Title = exception.Message },
             ConflictException => new ProblemDetails { Status = StatusCodes.Status409Conflict, Title = exception.Message },
+            DbUpdateConcurrencyException => new ProblemDetails { Status = StatusCodes.Status409Conflict, Title = "Ärendet ändrades samtidigt av någon annan. Ladda om sidan." },
             _ => null,
         };
 

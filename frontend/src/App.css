@@ -150,3 +150,11 @@ label.checkbox input {
   width: auto;
   margin: 0;
 }
+
+.success {
+  color: #166534;
+  background: #f0fdf4;
+  padding: 8px 10px;
+  border-radius: 6px;
+  margin-top: 12px;
+}

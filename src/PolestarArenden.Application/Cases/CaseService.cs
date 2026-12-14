@@ -45,11 +45,13 @@ public class CaseService
     }
 
     // US-1.2 och MB-1: verkstaden ser bara sin egen verkstads ärenden. Handläggare och teamledare ser alla.
-    public async Task<List<CaseListItemDto>> ListAsync(CurrentUser user)
+    // onlyMine: bara ärenden där jag är ansvarig (för handläggaren).
+    public async Task<List<CaseListItemDto>> ListAsync(CurrentUser user, bool onlyMine = false)
     {
         int? workshopId = user.Role == Role.Workshop ? user.WorkshopId ?? -1 : null;
         var cases = await _cases.ListAsync(workshopId);
         return cases
+            .Where(c => !onlyMine || c.AssignedToId == user.Id)
             .OrderByDescending(c => c.SubmittedAt)
             .Select(CaseMapper.ToListItem)
             .ToList();
@@ -60,5 +62,21 @@ public class CaseService
     {
         var cases = await _cases.ListUnassignedSubmittedAsync();
         return CaseQueue.Order(cases).Select(CaseMapper.ToListItem).ToList();
+    }
+
+    // US-2.2 Ta ett ärende.
+    public async Task<CaseDto> AssignAsync(CurrentUser user, int caseId)
+    {
+        if (user.Role != Role.Handler)
+        {
+            throw new ForbiddenException();
+        }
+
+        var claim = await _cases.GetByIdAsync(caseId) ?? throw new NotFoundException();
+        claim.Assign(user.Id, _clock.UtcNow);
+        await _cases.SaveChangesAsync();
+
+        var saved = await _cases.GetByIdAsync(caseId);
+        return CaseMapper.ToDto(saved!);
     }
 }

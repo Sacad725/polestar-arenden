@@ -47,6 +47,8 @@ public class AppDbContext : DbContext
             e.Property(c => c.FinalType).HasConversion<string>().HasMaxLength(20);
             e.Property(c => c.Status).HasConversion<string>().HasMaxLength(30);
             e.HasIndex(c => c.Status);
+            // Om två handläggare tar samma ärende samtidigt sparas bara det första (409 för den andra).
+            e.Property(c => c.AssignedToId).IsConcurrencyToken();
             e.HasOne(c => c.Workshop).WithMany().HasForeignKey(c => c.WorkshopId).OnDelete(DeleteBehavior.Restrict);
             e.HasOne(c => c.CreatedBy).WithMany().HasForeignKey(c => c.CreatedById).OnDelete(DeleteBehavior.Restrict);
             e.HasOne(c => c.AssignedTo).WithMany().HasForeignKey(c => c.AssignedToId).OnDelete(DeleteBehavior.Restrict);
