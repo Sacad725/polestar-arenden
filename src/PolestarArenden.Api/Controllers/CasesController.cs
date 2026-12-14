@@ -49,4 +49,10 @@ public class CasesController : ControllerBase
     [Authorize(Roles = "Handler")]
     public async Task<IActionResult> RequestInfo(int id, RequestInfoRequest request) =>
         Ok(await _cases.RequestInfoAsync(User.ToCurrentUser(), id, request));
+
+    // US-1.4 Komplettera. Bara verkstad, och bara egna ärenden (annars 404).
+    [HttpPut("{id:int}/complement")]
+    [Authorize(Roles = "Workshop")]
+    public async Task<IActionResult> Complement(int id, ComplementRequest request) =>
+        Ok(await _cases.ComplementAsync(User.ToCurrentUser(), id, request));
 }

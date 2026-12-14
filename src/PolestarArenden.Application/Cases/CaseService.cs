@@ -118,6 +118,24 @@ public class CaseService
         return CaseMapper.ToDto(saved!);
     }
 
+
+    // US-1.4 Komplettera ärende. Bara den egna verkstaden (andra får 404, MB-1).
+    public async Task<CaseDto> ComplementAsync(CurrentUser user, int caseId, ComplementRequest request)
+    {
+        if (user.Role != Role.Workshop)
+        {
+            throw new ForbiddenException();
+        }
+
+        var claim = await GetVisibleAsync(user, caseId);
+        claim.Complement(user.Id, request.FaultDescription!, request.EstimatedCost!.Value, request.MileageKm!.Value,
+            request.Reply, _clock.UtcNow);
+        await _cases.SaveChangesAsync();
+
+        var saved = await _cases.GetByIdAsync(caseId);
+        return CaseMapper.ToDto(saved!);
+    }
+
     private async Task<ClaimCase> GetVisibleAsync(CurrentUser user, int caseId)
     {
         var claim = await _cases.GetByIdAsync(caseId);

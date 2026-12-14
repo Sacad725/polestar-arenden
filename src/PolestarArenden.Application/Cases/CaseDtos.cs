@@ -89,3 +89,23 @@ public class RequestInfoRequest
     [MaxLength(2000, ErrorMessage = "Texten är för lång")]
     public string? Comment { get; set; }
 }
+
+// US-1.4: verkstadens komplettering. Uppgifterna kan ändras, och ett svar måste skrivas.
+public class ComplementRequest
+{
+    [Required(ErrorMessage = "Felbeskrivning måste fyllas i")]
+    [MaxLength(2000, ErrorMessage = "Felbeskrivningen är för lång")]
+    public string? FaultDescription { get; set; }
+
+    [Required(ErrorMessage = "Uppskattad kostnad måste fyllas i")]
+    [Range(0, 10_000_000, ErrorMessage = "Kostnaden får inte vara negativ")]
+    public decimal? EstimatedCost { get; set; }
+
+    [Required(ErrorMessage = "Mätarställning måste fyllas i")]
+    [Range(0, 2_000_000, ErrorMessage = "Mätarställning får inte vara negativ")]
+    public int? MileageKm { get; set; }
+
+    [Required(ErrorMessage = "Skriv ett svar till handläggaren")]
+    [MaxLength(2000, ErrorMessage = "Svaret är för långt")]
+    public string? Reply { get; set; }
+}

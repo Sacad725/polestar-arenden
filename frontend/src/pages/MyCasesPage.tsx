@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import { api, errorMessage } from '../api'
 import { useUser } from '../auth'
 import StatusBadge from '../components/StatusBadge'
@@ -8,6 +8,7 @@ import { formatDate, typeNames, type CaseListItem } from '../types'
 // Vy 2 – Mina ärenden (US-1.2)
 function MyCasesPage() {
   const user = useUser()
+  const navigate = useNavigate()
   const [cases, setCases] = useState<CaseListItem[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -35,7 +36,7 @@ function MyCasesPage() {
           </thead>
           <tbody>
             {cases.map((c) => (
-              <tr key={c.id}>
+              <tr key={c.id} className="click" onClick={() => navigate(`/arenden/${c.id}`)}>
                 <td>{c.caseNumber}</td>
                 <td>{c.carModel}</td>
                 <td>{typeNames[c.proposedType]}</td>

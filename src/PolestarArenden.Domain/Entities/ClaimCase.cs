@@ -134,6 +134,25 @@ public class ClaimCase
         AddEvent(handlerId, EventType.InfoRequested, CaseStatus.WaitingForWorkshop, comment.Trim(), now);
     }
 
+
+    // US-1.4 Verkstaden kompletterar. Ärendet går tillbaka till samma handläggare och klockan startar igen.
+    public void Complement(int userId, string faultDescription, decimal estimatedCost, int mileageKm, string? reply, DateTime now)
+    {
+        if (Status != CaseStatus.WaitingForWorkshop)
+        {
+            throw new ConflictException("Ärendet väntar inte på komplettering");
+        }
+        if (string.IsNullOrWhiteSpace(reply))
+        {
+            throw new ValidationException("Reply", "Skriv ett svar till handläggaren");
+        }
+
+        FaultDescription = faultDescription.Trim();
+        EstimatedCost = estimatedCost;
+        MileageKm = mileageKm;
+        AddEvent(userId, EventType.Complemented, CaseStatus.InProgress, reply.Trim(), now);
+    }
+
     // Byter status och sparar alltid en händelse: vem, när, från och till.
     private void AddEvent(int userId, EventType type, CaseStatus newStatus, string? comment, DateTime now)
     {
