@@ -137,3 +137,16 @@ tr.click {
 tr.click:hover {
   background: #f4f4f5;
 }
+
+label.checkbox {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-weight: normal;
+  margin-top: 14px;
+}
+
+label.checkbox input {
+  width: auto;
+  margin: 0;
+}

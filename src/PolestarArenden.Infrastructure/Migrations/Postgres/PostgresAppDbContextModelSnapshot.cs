@@ -82,6 +82,9 @@ namespace PolestarArenden.Infrastructure.Migrations.Postgres
                         .HasMaxLength(50)
                         .HasColumnType("character varying(50)");
 
+                    b.Property<bool>("CarStaysAtWorkshop")
+                        .HasColumnType("boolean");
+
                     b.Property<string>("CaseNumber")
                         .IsRequired()
                         .HasMaxLength(20)

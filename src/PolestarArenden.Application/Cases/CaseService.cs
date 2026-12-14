@@ -31,7 +31,7 @@ public class CaseService
 
         var claim = ClaimCase.Submit(user.Id, user.WorkshopId.Value, request.Vin!, request.CarModel!,
             request.FirstRegistrationDate!.Value, request.MileageKm!.Value, request.FaultDescription!,
-            request.EstimatedCost!.Value, request.ProposedType!.Value, _clock.UtcNow);
+            request.EstimatedCost!.Value, request.ProposedType!.Value, request.CarStaysAtWorkshop, _clock.UtcNow);
 
         await _cases.AddAsync(claim);
         await _cases.SaveChangesAsync();

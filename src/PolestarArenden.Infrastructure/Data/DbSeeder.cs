@@ -60,13 +60,13 @@ public static class DbSeeder
         var cases = new List<ClaimCase>
         {
             ClaimCase.Submit(johan.Id, johan.WorkshopId!.Value, "TESTVIN0000000001", "Modell 2",
-                new DateOnly(2022, 5, 10), 45_000, "Laddluckan öppnas inte.", 8_500m, ClaimType.Warranty, now.AddHours(-26)),
+                new DateOnly(2022, 5, 10), 45_000, "Laddluckan öppnas inte.", 8_500m, ClaimType.Warranty, false, now.AddHours(-26)),
             ClaimCase.Submit(lina.Id, lina.WorkshopId!.Value, "TESTVIN0000000002", "Modell 3",
-                new DateOnly(2019, 3, 2), 112_000, "Skärmen startar om under körning.", 14_200m, ClaimType.Goodwill, now.AddHours(-50)),
+                new DateOnly(2019, 3, 2), 112_000, "Skärmen startar om under körning.", 14_200m, ClaimType.Goodwill, false, now.AddHours(-50)),
             ClaimCase.Submit(johan.Id, johan.WorkshopId!.Value, "TESTVIN0000000003", "Modell 4",
-                new DateOnly(2024, 1, 15), 12_000, "Knackande ljud från framvagnen i låg fart.", 6_300m, ClaimType.Warranty, now.AddHours(-3)),
+                new DateOnly(2024, 1, 15), 12_000, "Knackande ljud från framvagnen i låg fart.", 6_300m, ClaimType.Warranty, true, now.AddHours(-3)),
             ClaimCase.Submit(lina.Id, lina.WorkshopId!.Value, "TESTVIN0000000004", "Modell 2",
-                new DateOnly(2023, 8, 20), 30_500, "Laddluckan öppnas inte.", 7_900m, ClaimType.Warranty, now.AddHours(-5)),
+                new DateOnly(2023, 8, 20), 30_500, "Laddluckan öppnas inte.", 7_900m, ClaimType.Warranty, false, now.AddHours(-5)),
         };
 
         db.ClaimCases.AddRange(cases);

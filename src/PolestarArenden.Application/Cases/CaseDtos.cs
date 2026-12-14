@@ -31,6 +31,9 @@ public class CreateCaseRequest
 
     [Required(ErrorMessage = "Typ måste väljas")]
     public ClaimType? ProposedType { get; set; }
+
+    // US-1.3. Inte obligatoriskt, false om det inte skickas.
+    public bool CarStaysAtWorkshop { get; set; }
 }
 
 public record CaseDto(
@@ -46,5 +49,6 @@ public record CaseDto(
     string FaultDescription,
     decimal EstimatedCost,
     string ProposedType,
+    bool CarStaysAtWorkshop,
     string Status,
     DateTime SubmittedAt);
