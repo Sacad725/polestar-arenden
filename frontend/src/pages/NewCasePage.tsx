@@ -14,13 +14,14 @@ function NewCasePage() {
     faultDescription: '',
     estimatedCost: '',
     proposedType: '',
+    carStaysAtWorkshop: false,
   })
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({})
   const [created, setCreated] = useState<Case | null>(null)
 
-  function update(field: keyof typeof form, value: string) {
+  function update(field: keyof typeof form, value: string | boolean) {
     setForm({ ...form, [field]: value })
   }
 
@@ -40,6 +41,7 @@ function NewCasePage() {
           faultDescription: form.faultDescription || null,
           estimatedCost: form.estimatedCost === '' ? null : Number(form.estimatedCost),
           proposedType: form.proposedType || null,
+          carStaysAtWorkshop: form.carStaysAtWorkshop,
         }),
       })
       setCreated(result)
@@ -57,7 +59,10 @@ function NewCasePage() {
     return (
       <section>
         <h2>Ärende {created.caseNumber} <span className="badge">Inskickat</span></h2>
-        <p>Ärendet är skickat till Polestar.</p>
+        <p>
+          Ärendet är skickat till Polestar.
+          {created.carStaysAtWorkshop && ' Det ligger först i kön, eftersom bilen står kvar.'}
+        </p>
         <div className="row">
           <Link className="button" to="/arenden">Tillbaka till mina ärenden</Link>
         </div>
@@ -105,6 +110,12 @@ function NewCasePage() {
           <option value="Goodwill">Goodwill</option>
         </select>
         <FieldError errors={fieldErrors} field="proposedType" />
+
+        <label className="checkbox">
+          <input type="checkbox" checked={form.carStaysAtWorkshop}
+            onChange={(e) => update('carStaysAtWorkshop', e.target.checked)} />
+          Bilen står kvar på verkstaden
+        </label>
 
         {error && <p className="error" role="alert">{error}</p>}
 

@@ -26,7 +26,7 @@ public class CreateCaseTests
     public void Nytt_arende_far_status_inskickat_och_handelsen_skapat()
     {
         var claim = ClaimCase.Submit(1, 1, "testvin0000000099", "Modell 2", new DateOnly(2022, 5, 10),
-            45000, "Fel", 8500, ClaimType.Warranty, Now);
+            45000, "Fel", 8500, ClaimType.Warranty, false, Now);
 
         Assert.Equal(CaseStatus.Submitted, claim.Status);
         var ev = Assert.Single(claim.Events);

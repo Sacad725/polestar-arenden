@@ -31,6 +31,7 @@ export interface Case {
   proposedType: ClaimType
   status: CaseStatus
   submittedAt: string
+  carStaysAtWorkshop: boolean
 }
 
 export const roleNames: Record<Role, string> = {

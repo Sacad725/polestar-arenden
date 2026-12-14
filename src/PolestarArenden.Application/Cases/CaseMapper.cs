@@ -17,6 +17,7 @@ public static class CaseMapper
         c.FaultDescription,
         c.EstimatedCost,
         c.ProposedType.ToString(),
+        c.CarStaysAtWorkshop,
         c.Status.ToString(),
         c.SubmittedAt);
 }

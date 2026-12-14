@@ -22,6 +22,9 @@ public class ClaimCase
     public ClaimType ProposedType { get; set; }
     public ClaimType? FinalType { get; set; }
 
+    // US-1.3: bilen står kvar på verkstaden, ärendet ska tas först.
+    public bool CarStaysAtWorkshop { get; set; }
+
     public CaseStatus Status { get; set; }
     public DateTime SubmittedAt { get; set; }
 
@@ -30,7 +33,7 @@ public class ClaimCase
     // Verkstaden skickar in ett nytt ärende (US-1.1).
     public static ClaimCase Submit(int userId, int workshopId, string vin, string carModel,
         DateOnly firstRegistrationDate, int mileageKm, string faultDescription,
-        decimal estimatedCost, ClaimType proposedType, DateTime now)
+        decimal estimatedCost, ClaimType proposedType, bool carStaysAtWorkshop, DateTime now)
     {
         var claim = new ClaimCase
         {
@@ -43,6 +46,7 @@ public class ClaimCase
             FaultDescription = faultDescription.Trim(),
             EstimatedCost = estimatedCost,
             ProposedType = proposedType,
+            CarStaysAtWorkshop = carStaysAtWorkshop,
             Status = CaseStatus.Submitted,
             SubmittedAt = now,
         };

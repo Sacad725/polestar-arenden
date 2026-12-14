@@ -104,3 +104,30 @@ public class CreateCaseTests : IClassFixture<TestApiFactory>
         Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
     }
 }
+
+// US-1.3 Markera att bilen står kvar
+public class CarStaysAtWorkshopTests : IClassFixture<TestApiFactory>
+{
+    private readonly TestApiFactory _factory;
+
+    public CarStaysAtWorkshopTests(TestApiFactory factory)
+    {
+        _factory = factory;
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task Markeringen_sparas_pa_arendet(bool staysAtWorkshop)
+    {
+        var client = await _factory.LoginAsync(TestHelpers.Johan);
+        var body = CaseTestData.ValidCase();
+        body["carStaysAtWorkshop"] = staysAtWorkshop;
+
+        var response = await client.PostAsJsonAsync("/api/cases", body);
+
+        Assert.Equal(HttpStatusCode.Created, response.StatusCode);
+        var json = await response.Content.ReadFromJsonAsync<JsonElement>();
+        Assert.Equal(staysAtWorkshop, json.GetProperty("carStaysAtWorkshop").GetBoolean());
+    }
+}
