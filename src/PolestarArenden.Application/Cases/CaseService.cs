@@ -54,4 +54,11 @@ public class CaseService
             .Select(CaseMapper.ToListItem)
             .ToList();
     }
+
+    // US-2.1 Kön: bara inskickade ärenden som inte är tagna, i rätt ordning.
+    public async Task<List<CaseListItemDto>> GetQueueAsync()
+    {
+        var cases = await _cases.ListUnassignedSubmittedAsync();
+        return CaseQueue.Order(cases).Select(CaseMapper.ToListItem).ToList();
+    }
 }

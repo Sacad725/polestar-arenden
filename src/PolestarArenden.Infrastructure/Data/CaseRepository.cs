@@ -28,6 +28,12 @@ public class CaseRepository : ICaseRepository
             .Where(c => workshopId == null || c.WorkshopId == workshopId)
             .ToListAsync();
 
+    public Task<List<ClaimCase>> ListUnassignedSubmittedAsync() =>
+        _db.ClaimCases
+            .Include(c => c.Workshop)
+            .Where(c => c.Status == CaseStatus.Submitted && c.AssignedToId == null)
+            .ToListAsync();
+
     public async Task AddAsync(ClaimCase claim) => await _db.ClaimCases.AddAsync(claim);
 
     public Task SaveChangesAsync() => _db.SaveChangesAsync();

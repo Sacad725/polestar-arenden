@@ -1,9 +1,6 @@
-import { useUser } from '../auth'
-
-// Startsidor för handläggare och teamledare. Innehållet byggs i nästa stories.
+// Startsida för teamledaren. Statistiken byggs i US-3.1.
 function StartPage() {
-  const user = useUser()
-  return <h2>{user.role === 'Handler' ? 'Kö' : 'Statistik'}</h2>
+  return <h2>Statistik</h2>
 }
 
 export default StartPage
