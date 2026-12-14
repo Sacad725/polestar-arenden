@@ -55,4 +55,8 @@ public class CasesController : ControllerBase
     [Authorize(Roles = "Workshop")]
     public async Task<IActionResult> Complement(int id, ComplementRequest request) =>
         Ok(await _cases.ComplementAsync(User.ToCurrentUser(), id, request));
+
+    // US-3.2 Historik. Det finns inga endpoints för att ändra eller ta bort händelser eller beslut (MB-6).
+    [HttpGet("{id:int}/events")]
+    public async Task<IActionResult> Events(int id) => Ok(await _cases.GetEventsAsync(User.ToCurrentUser(), id));
 }
