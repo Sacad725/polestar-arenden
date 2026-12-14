@@ -25,3 +25,18 @@ public static class TestHelpers
         return client;
     }
 }
+
+public static class CaseTestData
+{
+    // Ett giltigt ärende. Ändra det som testet behöver.
+    public static Dictionary<string, object?> ValidCase() => new()
+    {
+        ["vin"] = "TESTVIN0000000099",
+        ["carModel"] = "Modell 2",
+        ["firstRegistrationDate"] = "2022-05-10",
+        ["mileageKm"] = 45000,
+        ["faultDescription"] = "Laddluckan öppnas inte.",
+        ["estimatedCost"] = 8500,
+        ["proposedType"] = "Warranty",
+    };
+}

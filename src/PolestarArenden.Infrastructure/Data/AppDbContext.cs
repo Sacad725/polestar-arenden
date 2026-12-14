@@ -11,6 +11,8 @@ public class AppDbContext : DbContext
 
     public DbSet<Workshop> Workshops => Set<Workshop>();
     public DbSet<User> Users => Set<User>();
+    public DbSet<ClaimCase> ClaimCases => Set<ClaimCase>();
+    public DbSet<CaseEvent> CaseEvents => Set<CaseEvent>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -31,6 +33,33 @@ public class AppDbContext : DbContext
                 .WithMany(w => w.Users)
                 .HasForeignKey(u => u.WorkshopId)
                 .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        modelBuilder.Entity<ClaimCase>(e =>
+        {
+            e.ToTable("ClaimCases");
+            e.Property(c => c.CaseNumber).HasMaxLength(20);
+            e.Property(c => c.Vin).HasMaxLength(17).IsRequired();
+            e.Property(c => c.CarModel).HasMaxLength(50).IsRequired();
+            e.Property(c => c.FaultDescription).HasMaxLength(2000).IsRequired();
+            e.Property(c => c.EstimatedCost).HasPrecision(12, 2);
+            e.Property(c => c.ProposedType).HasConversion<string>().HasMaxLength(20);
+            e.Property(c => c.FinalType).HasConversion<string>().HasMaxLength(20);
+            e.Property(c => c.Status).HasConversion<string>().HasMaxLength(30);
+            e.HasIndex(c => c.Status);
+            e.HasOne(c => c.Workshop).WithMany().HasForeignKey(c => c.WorkshopId).OnDelete(DeleteBehavior.Restrict);
+            e.HasOne(c => c.CreatedBy).WithMany().HasForeignKey(c => c.CreatedById).OnDelete(DeleteBehavior.Restrict);
+            e.HasOne(c => c.AssignedTo).WithMany().HasForeignKey(c => c.AssignedToId).OnDelete(DeleteBehavior.Restrict);
+            e.HasMany(c => c.Events).WithOne().HasForeignKey(ev => ev.CaseId).OnDelete(DeleteBehavior.Restrict);
+        });
+
+        modelBuilder.Entity<CaseEvent>(e =>
+        {
+            e.Property(ev => ev.EventType).HasConversion<string>().HasMaxLength(30);
+            e.Property(ev => ev.FromStatus).HasConversion<string>().HasMaxLength(30);
+            e.Property(ev => ev.ToStatus).HasConversion<string>().HasMaxLength(30);
+            e.Property(ev => ev.Comment).HasMaxLength(2000);
+            e.HasOne(ev => ev.User).WithMany().HasForeignKey(ev => ev.UserId).OnDelete(DeleteBehavior.Restrict);
         });
     }
 }

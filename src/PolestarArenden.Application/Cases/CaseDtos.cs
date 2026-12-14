@@ -1,0 +1,50 @@
+using System.ComponentModel.DataAnnotations;
+using PolestarArenden.Domain.Entities;
+
+namespace PolestarArenden.Application.Cases;
+
+// US-1.1: det verkstaden fyller i. Fälten är nullable så att ett saknat fält ger 400.
+public class CreateCaseRequest
+{
+    [Required(ErrorMessage = "Chassinummer måste fyllas i")]
+    [StringLength(17, MinimumLength = 17, ErrorMessage = "Chassinummer ska vara 17 tecken")]
+    public string? Vin { get; set; }
+
+    [Required(ErrorMessage = "Bilmodell måste fyllas i")]
+    [MaxLength(50)]
+    public string? CarModel { get; set; }
+
+    [Required(ErrorMessage = "Första registrering måste fyllas i")]
+    public DateOnly? FirstRegistrationDate { get; set; }
+
+    [Required(ErrorMessage = "Mätarställning måste fyllas i")]
+    [Range(0, 2_000_000, ErrorMessage = "Mätarställning får inte vara negativ")]
+    public int? MileageKm { get; set; }
+
+    [Required(ErrorMessage = "Felbeskrivning måste fyllas i")]
+    [MaxLength(2000, ErrorMessage = "Felbeskrivningen är för lång")]
+    public string? FaultDescription { get; set; }
+
+    [Required(ErrorMessage = "Uppskattad kostnad måste fyllas i")]
+    [Range(0, 10_000_000, ErrorMessage = "Kostnaden får inte vara negativ")]
+    public decimal? EstimatedCost { get; set; }
+
+    [Required(ErrorMessage = "Typ måste väljas")]
+    public ClaimType? ProposedType { get; set; }
+}
+
+public record CaseDto(
+    int Id,
+    string CaseNumber,
+    string WorkshopName,
+    string CreatedByName,
+    string? AssignedToName,
+    string Vin,
+    string CarModel,
+    DateOnly FirstRegistrationDate,
+    int MileageKm,
+    string FaultDescription,
+    decimal EstimatedCost,
+    string ProposedType,
+    string Status,
+    DateTime SubmittedAt);
