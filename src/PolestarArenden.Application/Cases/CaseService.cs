@@ -101,6 +101,23 @@ public class CaseService
         return CaseMapper.ToDto(saved!);
     }
 
+
+    // US-2.4 Begära komplettering.
+    public async Task<CaseDto> RequestInfoAsync(CurrentUser user, int caseId, RequestInfoRequest request)
+    {
+        if (user.Role != Role.Handler)
+        {
+            throw new ForbiddenException();
+        }
+
+        var claim = await _cases.GetByIdAsync(caseId) ?? throw new NotFoundException();
+        claim.RequestInfo(user.Id, request.Comment, _clock.UtcNow);
+        await _cases.SaveChangesAsync();
+
+        var saved = await _cases.GetByIdAsync(caseId);
+        return CaseMapper.ToDto(saved!);
+    }
+
     private async Task<ClaimCase> GetVisibleAsync(CurrentUser user, int caseId)
     {
         var claim = await _cases.GetByIdAsync(caseId);

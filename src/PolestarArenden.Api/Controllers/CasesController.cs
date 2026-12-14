@@ -43,4 +43,10 @@ public class CasesController : ControllerBase
     [Authorize(Roles = "Handler")]
     public async Task<IActionResult> Decide(int id, DecideRequest request) =>
         Ok(await _cases.DecideAsync(User.ToCurrentUser(), id, request));
+
+    // US-2.4 Begära komplettering. Bara handläggare.
+    [HttpPost("{id:int}/request-info")]
+    [Authorize(Roles = "Handler")]
+    public async Task<IActionResult> RequestInfo(int id, RequestInfoRequest request) =>
+        Ok(await _cases.RequestInfoAsync(User.ToCurrentUser(), id, request));
 }

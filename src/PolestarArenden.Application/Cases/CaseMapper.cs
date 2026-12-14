@@ -36,5 +36,8 @@ public static class CaseMapper
             c.Decision.ApprovedAmount,
             c.Decision.Motivation,
             c.Decision.DecidedBy?.Name ?? "",
-            c.Decision.DecidedAt));
+            c.Decision.DecidedAt),
+        c.Status == CaseStatus.WaitingForWorkshop
+            ? c.Events.LastOrDefault(e => e.EventType == EventType.InfoRequested)?.Comment
+            : null);
 }

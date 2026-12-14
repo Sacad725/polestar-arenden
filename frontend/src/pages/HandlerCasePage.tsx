@@ -21,6 +21,8 @@ function HandlerCasePage() {
   const [saving, setSaving] = useState(false)
   const [formError, setFormError] = useState('')
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({})
+  const [showRequest, setShowRequest] = useState(false)
+  const [comment, setComment] = useState('')
 
   useEffect(() => {
     api<Case>(`/api/cases/${id}`)
@@ -44,6 +46,30 @@ function HandlerCasePage() {
         }),
       })
       setClaim(result)
+    } catch (err) {
+      setFormError(errorMessage(err))
+      if (err instanceof ApiError) {
+        setFieldErrors(err.fieldErrors)
+      }
+    } finally {
+      setSaving(false)
+    }
+  }
+
+
+  // US-2.4 Begära komplettering
+  async function requestInfo(e: FormEvent) {
+    e.preventDefault()
+    setSaving(true)
+    setFormError('')
+    setFieldErrors({})
+    try {
+      const result = await api<Case>(`/api/cases/${id}/request-info`, {
+        method: 'POST',
+        body: JSON.stringify({ comment }),
+      })
+      setClaim(result)
+      setShowRequest(false)
     } catch (err) {
       setFormError(errorMessage(err))
       if (err instanceof ApiError) {
@@ -83,7 +109,26 @@ function HandlerCasePage() {
         </div>
       )}
 
-      {canDecide && (
+      {claim.status === 'WaitingForWorkshop' && claim.infoRequest && (
+        <div className="warn">Väntar på verkstaden. Du skrev: "{claim.infoRequest}"</div>
+      )}
+
+      {canDecide && showRequest && (
+        <form onSubmit={requestInfo} noValidate>
+          <label htmlFor="comment">Vad saknas? *</label>
+          <textarea id="comment" rows={3} value={comment} onChange={(e) => setComment(e.target.value)} />
+          <FieldError errors={fieldErrors} field="comment" />
+          {formError && <p className="error" role="alert">{formError}</p>}
+          <div className="row">
+            <button type="button" onClick={() => setShowRequest(false)}>Avbryt</button>
+            <button className="primary" type="submit" disabled={saving}>
+              {saving ? 'Skickar…' : 'Skicka till verkstaden'}
+            </button>
+          </div>
+        </form>
+      )}
+
+      {canDecide && !showRequest && (
         <form onSubmit={decide} noValidate>
           <label htmlFor="outcome">Beslut *</label>
           <select id="outcome" value={outcome} onChange={(e) => setOutcome(e.target.value as DecisionOutcome | '')}>
@@ -109,6 +154,9 @@ function HandlerCasePage() {
           {formError && <p className="error" role="alert">{formError}</p>}
 
           <div className="row">
+            <button type="button" onClick={() => { setShowRequest(true); setFormError(''); setFieldErrors({}) }}>
+              Begär komplettering
+            </button>
             <button className="primary" type="submit" disabled={saving}>
               {saving ? 'Sparar…' : 'Spara beslut'}
             </button>

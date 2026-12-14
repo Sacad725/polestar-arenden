@@ -114,6 +114,26 @@ public class ClaimCase
         AddEvent(handlerId, EventType.Decided, CaseStatus.Decided, null, now);
     }
 
+
+    // US-2.4 Handläggaren skickar tillbaka ärendet till verkstaden. Klockan pausas (kundsvar 4).
+    public void RequestInfo(int handlerId, string? comment, DateTime now)
+    {
+        if (AssignedToId != handlerId)
+        {
+            throw new ForbiddenException("Bara den ansvariga handläggaren kan begära komplettering");
+        }
+        if (Status != CaseStatus.InProgress)
+        {
+            throw new ConflictException("Ärendet är inte under handläggning");
+        }
+        if (string.IsNullOrWhiteSpace(comment))
+        {
+            throw new ValidationException("Comment", "Skriv vad som saknas");
+        }
+
+        AddEvent(handlerId, EventType.InfoRequested, CaseStatus.WaitingForWorkshop, comment.Trim(), now);
+    }
+
     // Byter status och sparar alltid en händelse: vem, när, från och till.
     private void AddEvent(int userId, EventType type, CaseStatus newStatus, string? comment, DateTime now)
     {
