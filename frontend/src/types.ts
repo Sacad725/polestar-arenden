@@ -74,3 +74,13 @@ export interface CaseListItem {
   assignedToName: string | null
   submittedAt: string
 }
+
+// "2 tim" eller "3 dagar" sedan ärendet skickades in.
+export function waitedSince(iso: string): string {
+  const hours = Math.floor((Date.now() - new Date(iso).getTime()) / 3_600_000)
+  if (hours < 24) {
+    return `${Math.max(hours, 0)} tim`
+  }
+  const days = Math.floor(hours / 24)
+  return days === 1 ? '1 dag' : `${days} dagar`
+}

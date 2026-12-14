@@ -7,6 +7,7 @@ import HomeRedirect from './pages/HomeRedirect'
 import LoginPage from './pages/LoginPage'
 import MyCasesPage from './pages/MyCasesPage'
 import NewCasePage from './pages/NewCasePage'
+import QueuePage from './pages/QueuePage'
 import StartPage from './pages/StartPage'
 import { roleNames, type User } from './types'
 
@@ -54,7 +55,7 @@ function App() {
                   <Route path="/arenden/nytt" element={<NewCasePage />} />
                 </>
               )}
-              {user.role === 'Handler' && <Route path="/ko" element={<StartPage />} />}
+              {user.role === 'Handler' && <Route path="/ko" element={<QueuePage />} />}
               {user.role === 'TeamLead' && <Route path="/statistik" element={<StartPage />} />}
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
