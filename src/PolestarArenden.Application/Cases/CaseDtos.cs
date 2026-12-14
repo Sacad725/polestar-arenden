@@ -52,7 +52,8 @@ public record CaseDto(
     bool CarStaysAtWorkshop,
     string Status,
     DateTime SubmittedAt,
-    DecisionDto? Decision);
+    DecisionDto? Decision,
+    string? InfoRequest);
 
 // En rad i listan över ärenden (US-1.2).
 public record CaseListItemDto(
@@ -80,3 +81,11 @@ public class DecideRequest
 }
 
 public record DecisionDto(string Outcome, decimal? ApprovedAmount, string Motivation, string DecidedByName, DateTime DecidedAt);
+
+// US-2.4: vad handläggaren behöver från verkstaden.
+public class RequestInfoRequest
+{
+    [Required(ErrorMessage = "Skriv vad som saknas")]
+    [MaxLength(2000, ErrorMessage = "Texten är för lång")]
+    public string? Comment { get; set; }
+}

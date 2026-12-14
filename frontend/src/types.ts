@@ -33,6 +33,7 @@ export interface Case {
   submittedAt: string
   carStaysAtWorkshop: boolean
   decision: Decision | null
+  infoRequest: string | null
 }
 
 export const roleNames: Record<Role, string> = {
@@ -73,6 +74,7 @@ export interface CaseListItem {
   status: CaseStatus
   carStaysAtWorkshop: boolean
   decision: Decision | null
+  infoRequest: string | null
   assignedToName: string | null
   submittedAt: string
 }

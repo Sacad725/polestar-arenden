@@ -104,6 +104,12 @@ public static class DbSeeder
         c8.Assign(aisha.Id, now.AddHours(-18));
         handled.Add(c8);
 
+        var c9 = ClaimCase.Submit(johan.Id, johan.WorkshopId!.Value, "TESTVIN0000000009", "Modell 3",
+            new DateOnly(2021, 9, 14), 71_000, "Varningslampa för batteriet tänds.", 18_900m, ClaimType.Warranty, false, now.AddDays(-2));
+        c9.Assign(omar.Id, now.AddDays(-2).AddHours(3));
+        c9.RequestInfo(omar.Id, "Skicka felkoden från diagnosen.", now.AddDays(-1));
+        handled.Add(c9);
+
         db.ClaimCases.AddRange(handled);
         await db.SaveChangesAsync();
 
