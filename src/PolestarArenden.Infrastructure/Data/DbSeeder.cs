@@ -4,13 +4,19 @@ using PolestarArenden.Domain.Entities;
 
 namespace PolestarArenden.Infrastructure.Data;
 
-// Påhittad testdata. Körs bara om databasen är tom.
+// Påhittad testdata. Varje del körs bara om den tabellen är tom.
 public static class DbSeeder
 {
     // Samma påhittade testlösenord för alla testkonton (står i README).
     public const string TestPassword = "Test1234!";
 
     public static async Task SeedAsync(AppDbContext db, IPasswordService passwords)
+    {
+        await SeedUsersAsync(db, passwords);
+        await SeedCasesAsync(db);
+    }
+
+    private static async Task SeedUsersAsync(AppDbContext db, IPasswordService passwords)
     {
         if (await db.Users.AnyAsync())
         {
@@ -36,6 +42,40 @@ public static class DbSeeder
         }
 
         db.Users.AddRange(users);
+        await db.SaveChangesAsync();
+    }
+
+    private static async Task SeedCasesAsync(AppDbContext db)
+    {
+        if (await db.ClaimCases.AnyAsync())
+        {
+            return;
+        }
+
+        var johan = await db.Users.SingleAsync(u => u.Email == "johan@molndal.example");
+        var lina = await db.Users.SingleAsync(u => u.Email == "lina@bilverkstanvast.example");
+        var now = DateTime.UtcNow;
+
+        // Påhittade chassinummer (TESTVIN...) och modellnamn.
+        var cases = new List<ClaimCase>
+        {
+            ClaimCase.Submit(johan.Id, johan.WorkshopId!.Value, "TESTVIN0000000001", "Modell 2",
+                new DateOnly(2022, 5, 10), 45_000, "Laddluckan öppnas inte.", 8_500m, ClaimType.Warranty, now.AddHours(-26)),
+            ClaimCase.Submit(lina.Id, lina.WorkshopId!.Value, "TESTVIN0000000002", "Modell 3",
+                new DateOnly(2019, 3, 2), 112_000, "Skärmen startar om under körning.", 14_200m, ClaimType.Goodwill, now.AddHours(-50)),
+            ClaimCase.Submit(johan.Id, johan.WorkshopId!.Value, "TESTVIN0000000003", "Modell 4",
+                new DateOnly(2024, 1, 15), 12_000, "Knackande ljud från framvagnen i låg fart.", 6_300m, ClaimType.Warranty, now.AddHours(-3)),
+            ClaimCase.Submit(lina.Id, lina.WorkshopId!.Value, "TESTVIN0000000004", "Modell 2",
+                new DateOnly(2023, 8, 20), 30_500, "Laddluckan öppnas inte.", 7_900m, ClaimType.Warranty, now.AddHours(-5)),
+        };
+
+        db.ClaimCases.AddRange(cases);
+        await db.SaveChangesAsync();
+
+        foreach (var claim in cases)
+        {
+            claim.CaseNumber = $"A-{1000 + claim.Id}";
+        }
         await db.SaveChangesAsync();
     }
 }

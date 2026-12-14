@@ -1,0 +1,27 @@
+using PolestarArenden.Application.Cases;
+using PolestarArenden.Application.Common;
+using PolestarArenden.Domain.Entities;
+
+namespace PolestarArenden.UnitTests;
+
+public class FakeClock(DateTime now) : IClock
+{
+    public DateTime UtcNow { get; set; } = now;
+}
+
+// Ärenden i minnet i stället för databas.
+public class FakeCaseRepository : ICaseRepository
+{
+    public List<ClaimCase> Cases { get; } = new();
+
+    public Task<ClaimCase?> GetByIdAsync(int id) => Task.FromResult(Cases.FirstOrDefault(c => c.Id == id));
+
+    public Task AddAsync(ClaimCase claim)
+    {
+        claim.Id = Cases.Count + 1;
+        Cases.Add(claim);
+        return Task.CompletedTask;
+    }
+
+    public Task SaveChangesAsync() => Task.CompletedTask;
+}

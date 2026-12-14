@@ -1,18 +1,9 @@
-import type { User } from '../types'
+import { useUser } from '../auth'
 
-interface Props {
-  user: User
-}
-
-// Startsidan för varje roll. Innehållet byggs i nästa stories.
-function StartPage({ user }: Props) {
-  if (user.role === 'Workshop') {
-    return <h2>Mina ärenden – {user.workshopName}</h2>
-  }
-  if (user.role === 'Handler') {
-    return <h2>Kö</h2>
-  }
-  return <h2>Statistik</h2>
+// Startsidor för handläggare och teamledare. Innehållet byggs i nästa stories.
+function StartPage() {
+  const user = useUser()
+  return <h2>{user.role === 'Handler' ? 'Kö' : 'Statistik'}</h2>
 }
 
 export default StartPage

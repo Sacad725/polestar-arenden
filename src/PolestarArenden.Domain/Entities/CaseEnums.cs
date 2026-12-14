@@ -1,0 +1,25 @@
+namespace PolestarArenden.Domain.Entities;
+
+public enum CaseStatus
+{
+    Submitted,          // Inskickat
+    InProgress,         // Under handläggning
+    WaitingForWorkshop, // Väntar på verkstad
+    WaitingForTeamLead, // Väntar på teamledare
+    Decided             // Beslutat
+}
+
+public enum ClaimType
+{
+    Warranty, // Garanti
+    Goodwill
+}
+
+public enum EventType
+{
+    Created,       // Skapat
+    Assigned,      // Taget
+    InfoRequested, // Begärt komplettering
+    Complemented,  // Kompletterat
+    Decided        // Beslutat
+}

@@ -74,3 +74,66 @@ textarea {
   border-radius: 6px;
   margin-top: 12px;
 }
+
+a.button {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: 1px solid #a1a1aa;
+  background: #fff;
+  color: inherit;
+  text-decoration: none;
+}
+
+a.button.primary {
+  background: #18181b;
+  color: #fff;
+  border-color: #18181b;
+}
+
+.field-error {
+  display: block;
+  color: #b91c1c;
+  font-size: 13px;
+  margin-top: 2px;
+}
+
+.badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #e4e4e7;
+  font-size: 13px;
+  font-weight: normal;
+}
+
+.badge.attention {
+  background: #fef3c7;
+}
+
+.warn {
+  background: #fef3c7;
+  padding: 10px;
+  border-radius: 6px;
+  margin: 10px 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 8px;
+  border-bottom: 1px solid #e4e4e7;
+}
+
+tr.click {
+  cursor: pointer;
+}
+
+tr.click:hover {
+  background: #f4f4f5;
+}

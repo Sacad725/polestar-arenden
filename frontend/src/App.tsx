@@ -1,7 +1,12 @@
 import { useEffect, useState } from 'react'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
 import './App.css'
 import { api, getToken, setToken } from './api'
+import { UserContext } from './auth'
+import HomeRedirect from './pages/HomeRedirect'
 import LoginPage from './pages/LoginPage'
+import MyCasesPage from './pages/MyCasesPage'
+import NewCasePage from './pages/NewCasePage'
 import StartPage from './pages/StartPage'
 import { roleNames, type User } from './types'
 
@@ -26,7 +31,7 @@ function App() {
   }
 
   return (
-    <>
+    <BrowserRouter>
       <header>
         <span>Ärenden garanti &amp; goodwill</span>
         {user && (
@@ -39,9 +44,24 @@ function App() {
       <main>
         {loading && <p>Laddar…</p>}
         {!loading && !user && <LoginPage onLogin={setUser} />}
-        {!loading && user && <StartPage user={user} />}
+        {!loading && user && (
+          <UserContext.Provider value={user}>
+            <Routes>
+              <Route path="/" element={<HomeRedirect />} />
+              {user.role === 'Workshop' && (
+                <>
+                  <Route path="/arenden" element={<MyCasesPage />} />
+                  <Route path="/arenden/nytt" element={<NewCasePage />} />
+                </>
+              )}
+              {user.role === 'Handler' && <Route path="/ko" element={<StartPage />} />}
+              {user.role === 'TeamLead' && <Route path="/statistik" element={<StartPage />} />}
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </UserContext.Provider>
+        )}
       </main>
-    </>
+    </BrowserRouter>
   )
 }
 

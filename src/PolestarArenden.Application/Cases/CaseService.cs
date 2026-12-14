@@ -1,0 +1,46 @@
+using PolestarArenden.Application.Common;
+using PolestarArenden.Domain.Entities;
+using PolestarArenden.Domain.Exceptions;
+
+namespace PolestarArenden.Application.Cases;
+
+public class CaseService
+{
+    private readonly ICaseRepository _cases;
+    private readonly IClock _clock;
+
+    public CaseService(ICaseRepository cases, IClock clock)
+    {
+        _cases = cases;
+        _clock = clock;
+    }
+
+    // US-1.1 Skapa ärende. Ärendet kopplas alltid till den inloggades verkstad.
+    public async Task<CaseDto> CreateAsync(CurrentUser user, CreateCaseRequest request)
+    {
+        if (user.Role != Role.Workshop || user.WorkshopId == null)
+        {
+            throw new ForbiddenException("Bara verkstäder kan skapa ärenden");
+        }
+
+        var today = DateOnly.FromDateTime(_clock.UtcNow);
+        if (request.FirstRegistrationDate > today)
+        {
+            throw new ValidationException(nameof(request.FirstRegistrationDate), "Första registrering kan inte vara i framtiden");
+        }
+
+        var claim = ClaimCase.Submit(user.Id, user.WorkshopId.Value, request.Vin!, request.CarModel!,
+            request.FirstRegistrationDate!.Value, request.MileageKm!.Value, request.FaultDescription!,
+            request.EstimatedCost!.Value, request.ProposedType!.Value, _clock.UtcNow);
+
+        await _cases.AddAsync(claim);
+        await _cases.SaveChangesAsync();
+
+        // Ärendenumret bygger på id, som vi får först när ärendet är sparat.
+        claim.CaseNumber = $"A-{1000 + claim.Id}";
+        await _cases.SaveChangesAsync();
+
+        var saved = await _cases.GetByIdAsync(claim.Id);
+        return CaseMapper.ToDto(saved!);
+    }
+}

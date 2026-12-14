@@ -1,0 +1,27 @@
+using Microsoft.EntityFrameworkCore;
+using PolestarArenden.Application.Cases;
+using PolestarArenden.Domain.Entities;
+
+namespace PolestarArenden.Infrastructure.Data;
+
+public class CaseRepository : ICaseRepository
+{
+    private readonly AppDbContext _db;
+
+    public CaseRepository(AppDbContext db)
+    {
+        _db = db;
+    }
+
+    public Task<ClaimCase?> GetByIdAsync(int id) =>
+        _db.ClaimCases
+            .Include(c => c.Workshop)
+            .Include(c => c.CreatedBy)
+            .Include(c => c.AssignedTo)
+            .Include(c => c.Events.OrderBy(ev => ev.CreatedAt)).ThenInclude(ev => ev.User)
+            .FirstOrDefaultAsync(c => c.Id == id);
+
+    public async Task AddAsync(ClaimCase claim) => await _db.ClaimCases.AddAsync(claim);
+
+    public Task SaveChangesAsync() => _db.SaveChangesAsync();
+}
