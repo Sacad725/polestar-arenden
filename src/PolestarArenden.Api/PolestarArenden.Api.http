@@ -1,0 +1,6 @@
+@PolestarArenden.Api_HostAddress = http://localhost:5135
+
+GET {{PolestarArenden.Api_HostAddress}}/api/health
+Accept: application/json
+
+###
