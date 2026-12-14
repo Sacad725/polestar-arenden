@@ -184,3 +184,21 @@ nav a.active {
   color: #fff;
   border-bottom: 3px solid #fff;
 }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.card {
+  background: #f4f4f5;
+  padding: 14px;
+  border-radius: 6px;
+}
+
+.card b {
+  font-size: 24px;
+  display: block;
+}

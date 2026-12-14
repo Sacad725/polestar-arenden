@@ -11,6 +11,9 @@ public interface ICaseRepository
 
     // Inskickade ärenden som ingen har tagit än.
     Task<List<ClaimCase>> ListUnassignedSubmittedAsync();
+
+    // Alla ärenden med historik och beslut, för statistik.
+    Task<List<ClaimCase>> ListWithEventsAsync();
     Task AddAsync(ClaimCase claim);
     Task SaveChangesAsync();
 }
