@@ -138,6 +138,45 @@ namespace PolestarArenden.Infrastructure.Migrations.Sqlite
                     b.ToTable("ClaimCases", (string)null);
                 });
 
+            modelBuilder.Entity("PolestarArenden.Domain.Entities.Decision", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<decimal?>("ApprovedAmount")
+                        .HasPrecision(12, 2)
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("CaseId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("DecidedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("DecidedById")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Motivation")
+                        .IsRequired()
+                        .HasMaxLength(2000)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Outcome")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CaseId")
+                        .IsUnique();
+
+                    b.HasIndex("DecidedById");
+
+                    b.ToTable("Decisions");
+                });
+
             modelBuilder.Entity("PolestarArenden.Domain.Entities.User", b =>
                 {
                     b.Property<int>("Id")
@@ -240,6 +279,23 @@ namespace PolestarArenden.Infrastructure.Migrations.Sqlite
                     b.Navigation("Workshop");
                 });
 
+            modelBuilder.Entity("PolestarArenden.Domain.Entities.Decision", b =>
+                {
+                    b.HasOne("PolestarArenden.Domain.Entities.ClaimCase", null)
+                        .WithOne("Decision")
+                        .HasForeignKey("PolestarArenden.Domain.Entities.Decision", "CaseId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("PolestarArenden.Domain.Entities.User", "DecidedBy")
+                        .WithMany()
+                        .HasForeignKey("DecidedById")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("DecidedBy");
+                });
+
             modelBuilder.Entity("PolestarArenden.Domain.Entities.User", b =>
                 {
                     b.HasOne("PolestarArenden.Domain.Entities.Workshop", "Workshop")
@@ -252,6 +308,8 @@ namespace PolestarArenden.Infrastructure.Migrations.Sqlite
 
             modelBuilder.Entity("PolestarArenden.Domain.Entities.ClaimCase", b =>
                 {
+                    b.Navigation("Decision");
+
                     b.Navigation("Events");
                 });
 

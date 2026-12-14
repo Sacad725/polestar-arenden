@@ -72,7 +72,42 @@ public static class DbSeeder
         db.ClaimCases.AddRange(cases);
         await db.SaveChangesAsync();
 
-        foreach (var claim in cases)
+
+        // Ärenden som redan är tagna eller beslutade, så att det finns historik och statistik.
+        var aisha = await db.Users.SingleAsync(u => u.Email == "aisha@arenden.example");
+        var omar = await db.Users.SingleAsync(u => u.Email == "omar@arenden.example");
+        var handled = new List<ClaimCase>();
+
+        var c5 = ClaimCase.Submit(johan.Id, johan.WorkshopId!.Value, "TESTVIN0000000005", "Modell 2",
+            new DateOnly(2023, 2, 1), 30_000, "Laddluckan öppnas inte.", 8_200m, ClaimType.Warranty, false, now.AddDays(-12));
+        c5.Assign(aisha.Id, now.AddDays(-12).AddHours(1));
+        c5.Decide(aisha.Id, DecisionOutcome.Approved, null,
+            "Felet täcks av garantin. Bilen är under 3 år och har gått 30 000 km.", now.AddDays(-12).AddHours(5));
+        handled.Add(c5);
+
+        var c6 = ClaimCase.Submit(lina.Id, lina.WorkshopId!.Value, "TESTVIN0000000006", "Modell 3",
+            new DateOnly(2020, 6, 12), 96_000, "Mjukvaran i skärmen hänger sig.", 12_000m, ClaimType.Goodwill, false, now.AddDays(-10));
+        c6.Assign(omar.Id, now.AddDays(-9));
+        c6.Decide(omar.Id, DecisionOutcome.PartiallyApproved, 6_000m,
+            "Bilen ligger nära gränsen för goodwill. Polestar betalar halva kostnaden.", now.AddDays(-6));
+        handled.Add(c6);
+
+        var c7 = ClaimCase.Submit(johan.Id, johan.WorkshopId!.Value, "TESTVIN0000000007", "Modell 4",
+            new DateOnly(2024, 3, 3), 18_000, "Repa i lacken på dörren.", 4_500m, ClaimType.Warranty, false, now.AddDays(-8));
+        c7.Assign(aisha.Id, now.AddDays(-8).AddHours(2));
+        c7.Decide(aisha.Id, DecisionOutcome.Rejected,
+            null, "Lackskador från yttre påverkan täcks inte av garantin.", now.AddDays(-7));
+        handled.Add(c7);
+
+        var c8 = ClaimCase.Submit(lina.Id, lina.WorkshopId!.Value, "TESTVIN0000000008", "Modell 2",
+            new DateOnly(2022, 11, 30), 52_000, "Laddluckan öppnas inte.", 7_600m, ClaimType.Warranty, true, now.AddHours(-20));
+        c8.Assign(aisha.Id, now.AddHours(-18));
+        handled.Add(c8);
+
+        db.ClaimCases.AddRange(handled);
+        await db.SaveChangesAsync();
+
+        foreach (var claim in cases.Concat(handled))
         {
             claim.CaseNumber = $"A-{1000 + claim.Id}";
         }

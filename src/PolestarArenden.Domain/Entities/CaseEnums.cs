@@ -15,6 +15,13 @@ public enum ClaimType
     Goodwill
 }
 
+public enum DecisionOutcome
+{
+    Approved,          // Godkänt
+    PartiallyApproved, // Delvis godkänt
+    Rejected           // Avslaget
+}
+
 public enum EventType
 {
     Created,       // Skapat

@@ -33,4 +33,14 @@ public class CasesController : ControllerBase
     [HttpPost("{id:int}/assign")]
     [Authorize(Roles = "Handler")]
     public async Task<IActionResult> Assign(int id) => Ok(await _cases.AssignAsync(User.ToCurrentUser(), id));
+
+    // Ett ärende. Verkstad får 404 för andra verkstäders ärenden (MB-1).
+    [HttpGet("{id:int}")]
+    public async Task<IActionResult> Get(int id) => Ok(await _cases.GetAsync(User.ToCurrentUser(), id));
+
+    // US-2.3 Besluta. Bara handläggare (MB-2: verkstad får 403).
+    [HttpPost("{id:int}/decision")]
+    [Authorize(Roles = "Handler")]
+    public async Task<IActionResult> Decide(int id, DecideRequest request) =>
+        Ok(await _cases.DecideAsync(User.ToCurrentUser(), id, request));
 }

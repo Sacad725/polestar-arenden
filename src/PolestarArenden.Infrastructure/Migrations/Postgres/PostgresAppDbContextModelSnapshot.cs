@@ -147,6 +147,47 @@ namespace PolestarArenden.Infrastructure.Migrations.Postgres
                     b.ToTable("ClaimCases", (string)null);
                 });
 
+            modelBuilder.Entity("PolestarArenden.Domain.Entities.Decision", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal?>("ApprovedAmount")
+                        .HasPrecision(12, 2)
+                        .HasColumnType("numeric(12,2)");
+
+                    b.Property<int>("CaseId")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("DecidedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("DecidedById")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Motivation")
+                        .IsRequired()
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)");
+
+                    b.Property<string>("Outcome")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CaseId")
+                        .IsUnique();
+
+                    b.HasIndex("DecidedById");
+
+                    b.ToTable("Decisions");
+                });
+
             modelBuilder.Entity("PolestarArenden.Domain.Entities.User", b =>
                 {
                     b.Property<int>("Id")
@@ -253,6 +294,23 @@ namespace PolestarArenden.Infrastructure.Migrations.Postgres
                     b.Navigation("Workshop");
                 });
 
+            modelBuilder.Entity("PolestarArenden.Domain.Entities.Decision", b =>
+                {
+                    b.HasOne("PolestarArenden.Domain.Entities.ClaimCase", null)
+                        .WithOne("Decision")
+                        .HasForeignKey("PolestarArenden.Domain.Entities.Decision", "CaseId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("PolestarArenden.Domain.Entities.User", "DecidedBy")
+                        .WithMany()
+                        .HasForeignKey("DecidedById")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("DecidedBy");
+                });
+
             modelBuilder.Entity("PolestarArenden.Domain.Entities.User", b =>
                 {
                     b.HasOne("PolestarArenden.Domain.Entities.Workshop", "Workshop")
@@ -265,6 +323,8 @@ namespace PolestarArenden.Infrastructure.Migrations.Postgres
 
             modelBuilder.Entity("PolestarArenden.Domain.Entities.ClaimCase", b =>
                 {
+                    b.Navigation("Decision");
+
                     b.Navigation("Events");
                 });
 

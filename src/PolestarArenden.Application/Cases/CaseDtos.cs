@@ -51,7 +51,8 @@ public record CaseDto(
     string ProposedType,
     bool CarStaysAtWorkshop,
     string Status,
-    DateTime SubmittedAt);
+    DateTime SubmittedAt,
+    DecisionDto? Decision);
 
 // En rad i listan över ärenden (US-1.2).
 public record CaseListItemDto(
@@ -64,3 +65,18 @@ public record CaseListItemDto(
     bool CarStaysAtWorkshop,
     string? AssignedToName,
     DateTime SubmittedAt);
+
+// US-2.3: handläggarens beslut.
+public class DecideRequest
+{
+    [Required(ErrorMessage = "Beslut måste väljas")]
+    public DecisionOutcome? Outcome { get; set; }
+
+    public decimal? ApprovedAmount { get; set; }
+
+    [Required(ErrorMessage = "Motivering måste fyllas i")]
+    [MaxLength(2000, ErrorMessage = "Motiveringen är för lång")]
+    public string? Motivation { get; set; }
+}
+
+public record DecisionDto(string Outcome, decimal? ApprovedAmount, string Motivation, string DecidedByName, DateTime DecidedAt);

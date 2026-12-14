@@ -79,4 +79,35 @@ public class CaseService
         var saved = await _cases.GetByIdAsync(caseId);
         return CaseMapper.ToDto(saved!);
     }
+
+    // Ett ärende. MB-1: en verkstad som frågar efter en annan verkstads ärende får 404,
+    // så att den inte ens får veta att ärendet finns.
+    public async Task<CaseDto> GetAsync(CurrentUser user, int caseId) =>
+        CaseMapper.ToDto(await GetVisibleAsync(user, caseId));
+
+    // US-2.3 Besluta med motivering.
+    public async Task<CaseDto> DecideAsync(CurrentUser user, int caseId, DecideRequest request)
+    {
+        if (user.Role != Role.Handler)
+        {
+            throw new ForbiddenException();
+        }
+
+        var claim = await _cases.GetByIdAsync(caseId) ?? throw new NotFoundException();
+        claim.Decide(user.Id, request.Outcome!.Value, request.ApprovedAmount, request.Motivation, _clock.UtcNow);
+        await _cases.SaveChangesAsync();
+
+        var saved = await _cases.GetByIdAsync(caseId);
+        return CaseMapper.ToDto(saved!);
+    }
+
+    private async Task<ClaimCase> GetVisibleAsync(CurrentUser user, int caseId)
+    {
+        var claim = await _cases.GetByIdAsync(caseId);
+        if (claim == null || (user.Role == Role.Workshop && claim.WorkshopId != user.WorkshopId))
+        {
+            throw new NotFoundException();
+        }
+        return claim;
+    }
 }

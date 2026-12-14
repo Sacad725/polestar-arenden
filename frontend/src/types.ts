@@ -32,6 +32,7 @@ export interface Case {
   status: CaseStatus
   submittedAt: string
   carStaysAtWorkshop: boolean
+  decision: Decision | null
 }
 
 export const roleNames: Record<Role, string> = {
@@ -71,6 +72,7 @@ export interface CaseListItem {
   proposedType: ClaimType
   status: CaseStatus
   carStaysAtWorkshop: boolean
+  decision: Decision | null
   assignedToName: string | null
   submittedAt: string
 }
@@ -83,4 +85,20 @@ export function waitedSince(iso: string): string {
   }
   const days = Math.floor(hours / 24)
   return days === 1 ? '1 dag' : `${days} dagar`
+}
+
+export type DecisionOutcome = 'Approved' | 'PartiallyApproved' | 'Rejected'
+
+export interface Decision {
+  outcome: DecisionOutcome
+  approvedAmount: number | null
+  motivation: string
+  decidedByName: string
+  decidedAt: string
+}
+
+export const outcomeNames: Record<DecisionOutcome, string> = {
+  Approved: 'Godkänt',
+  PartiallyApproved: 'Delvis godkänt',
+  Rejected: 'Avslaget',
 }
