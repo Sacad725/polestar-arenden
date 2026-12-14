@@ -21,6 +21,13 @@ public class CaseRepository : ICaseRepository
             .Include(c => c.Events.OrderBy(ev => ev.CreatedAt)).ThenInclude(ev => ev.User)
             .FirstOrDefaultAsync(c => c.Id == id);
 
+    public Task<List<ClaimCase>> ListAsync(int? workshopId) =>
+        _db.ClaimCases
+            .Include(c => c.Workshop)
+            .Include(c => c.AssignedTo)
+            .Where(c => workshopId == null || c.WorkshopId == workshopId)
+            .ToListAsync();
+
     public async Task AddAsync(ClaimCase claim) => await _db.ClaimCases.AddAsync(claim);
 
     public Task SaveChangesAsync() => _db.SaveChangesAsync();

@@ -62,3 +62,15 @@ export function formatDate(iso: string): string {
 export function formatKr(amount: number): string {
   return `${amount.toLocaleString('sv-SE')} kr`
 }
+
+export interface CaseListItem {
+  id: number
+  caseNumber: string
+  workshopName: string
+  carModel: string
+  proposedType: ClaimType
+  status: CaseStatus
+  carStaysAtWorkshop: boolean
+  assignedToName: string | null
+  submittedAt: string
+}

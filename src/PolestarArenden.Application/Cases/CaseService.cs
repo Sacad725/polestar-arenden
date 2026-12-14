@@ -43,4 +43,15 @@ public class CaseService
         var saved = await _cases.GetByIdAsync(claim.Id);
         return CaseMapper.ToDto(saved!);
     }
+
+    // US-1.2 och MB-1: verkstaden ser bara sin egen verkstads ärenden. Handläggare och teamledare ser alla.
+    public async Task<List<CaseListItemDto>> ListAsync(CurrentUser user)
+    {
+        int? workshopId = user.Role == Role.Workshop ? user.WorkshopId ?? -1 : null;
+        var cases = await _cases.ListAsync(workshopId);
+        return cases
+            .OrderByDescending(c => c.SubmittedAt)
+            .Select(CaseMapper.ToListItem)
+            .ToList();
+    }
 }

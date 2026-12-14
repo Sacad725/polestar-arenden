@@ -15,6 +15,10 @@ public class CasesController : ControllerBase
         _cases = cases;
     }
 
+    // US-1.2 Lista ärenden. Verkstad får bara sina egna.
+    [HttpGet]
+    public async Task<IActionResult> List() => Ok(await _cases.ListAsync(User.ToCurrentUser()));
+
     // US-1.1 Skapa ärende. Bara verkstad, andra roller får 403.
     [HttpPost]
     [Authorize(Roles = "Workshop")]
