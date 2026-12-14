@@ -158,3 +158,11 @@ label.checkbox input {
   border-radius: 6px;
   margin-top: 12px;
 }
+
+.decision {
+  background: #f4f4f5;
+  border-left: 4px solid #18181b;
+  padding: 4px 14px;
+  border-radius: 6px;
+  margin: 12px 0;
+}

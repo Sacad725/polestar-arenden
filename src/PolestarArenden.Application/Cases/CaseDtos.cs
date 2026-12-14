@@ -65,7 +65,8 @@ public record CaseListItemDto(
     string Status,
     bool CarStaysAtWorkshop,
     string? AssignedToName,
-    DateTime SubmittedAt);
+    DateTime SubmittedAt,
+    string? DecisionOutcome);
 
 // US-2.3: handläggarens beslut.
 public class DecideRequest

@@ -3,11 +3,12 @@ import { Link, useParams } from 'react-router'
 import { api, ApiError, errorMessage } from '../api'
 import { useUser } from '../auth'
 import CaseFacts from '../components/CaseFacts'
+import DecisionBox from '../components/DecisionBox'
 import FieldError from '../components/FieldError'
 import StatusBadge from '../components/StatusBadge'
 import type { Case } from '../types'
 
-// Verkstadens ärende: Vy 8 Komplettera (US-1.4)
+// Verkstadens ärende: Vy 4 Se beslut (US-1.5) och Vy 8 Komplettera (US-1.4)
 function WorkshopCasePage() {
   const { id } = useParams()
   const user = useUser()
@@ -80,6 +81,8 @@ function WorkshopCasePage() {
     <section>
       <h2>Ärende {claim.caseNumber} <StatusBadge status={claim.status} role={user.role} /></h2>
       <CaseFacts c={claim} />
+
+      {claim.decision && <DecisionBox decision={claim.decision} />}
 
       {sent && <p className="success">Kompletteringen är skickad. Handläggaren fortsätter med ärendet.</p>}
 
