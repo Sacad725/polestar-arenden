@@ -105,3 +105,21 @@ export const outcomeNames: Record<DecisionOutcome, string> = {
   PartiallyApproved: 'Delvis godkänt',
   Rejected: 'Avslaget',
 }
+
+export interface CaseEvent {
+  createdAt: string
+  userName: string
+  userRole: Role
+  eventType: 'Created' | 'Assigned' | 'InfoRequested' | 'Complemented' | 'Decided'
+  fromStatus: CaseStatus | null
+  toStatus: CaseStatus
+  comment: string | null
+}
+
+export const eventNames: Record<CaseEvent['eventType'], string> = {
+  Created: 'Skapade ärendet',
+  Assigned: 'Tog ärendet',
+  InfoRequested: 'Begärde komplettering',
+  Complemented: 'Kompletterade',
+  Decided: 'Beslutade',
+}

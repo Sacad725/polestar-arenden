@@ -3,14 +3,17 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
 import './App.css'
 import { api, getToken, setToken } from './api'
 import { UserContext } from './auth'
+import Nav from './components/Nav'
+import AllCasesPage from './pages/AllCasesPage'
+import CaseReadOnlyPage from './pages/CaseReadOnlyPage'
+import HandlerCasePage from './pages/HandlerCasePage'
 import HomeRedirect from './pages/HomeRedirect'
 import LoginPage from './pages/LoginPage'
 import MyCasesPage from './pages/MyCasesPage'
 import NewCasePage from './pages/NewCasePage'
-import WorkshopCasePage from './pages/WorkshopCasePage'
 import QueuePage from './pages/QueuePage'
-import HandlerCasePage from './pages/HandlerCasePage'
 import StartPage from './pages/StartPage'
+import WorkshopCasePage from './pages/WorkshopCasePage'
 import { roleNames, type User } from './types'
 
 function App() {
@@ -44,6 +47,7 @@ function App() {
           </span>
         )}
       </header>
+      {user && <Nav role={user.role} />}
       <main>
         {loading && <p>Laddar…</p>}
         {!loading && !user && <LoginPage onLogin={setUser} />}
@@ -64,7 +68,13 @@ function App() {
                   <Route path="/ko/arende/:id" element={<HandlerCasePage />} />
                 </>
               )}
-              {user.role === 'TeamLead' && <Route path="/statistik" element={<StartPage />} />}
+              {user.role === 'TeamLead' && (
+                <>
+                  <Route path="/statistik" element={<StartPage />} />
+                  <Route path="/alla-arenden" element={<AllCasesPage />} />
+                  <Route path="/alla-arenden/:id" element={<CaseReadOnlyPage />} />
+                </>
+              )}
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </UserContext.Provider>

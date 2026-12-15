@@ -5,6 +5,7 @@ import { useUser } from '../auth'
 import CaseFacts from '../components/CaseFacts'
 import FieldError from '../components/FieldError'
 import StatusBadge from '../components/StatusBadge'
+import Timeline from '../components/Timeline'
 import { formatKr, outcomeNames, type Case, type DecisionOutcome } from '../types'
 
 // Vy 6 – Ärende och beslut (US-2.3)
@@ -164,6 +165,8 @@ function HandlerCasePage() {
           <p className="note">Ett beslut kan inte ändras i efterhand.</p>
         </form>
       )}
+
+      <Timeline caseId={claim.id} version={claim.status} />
 
       <div className="row">
         <Link className="button" to="/ko">Tillbaka till kön</Link>

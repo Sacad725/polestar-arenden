@@ -6,6 +6,7 @@ import CaseFacts from '../components/CaseFacts'
 import DecisionBox from '../components/DecisionBox'
 import FieldError from '../components/FieldError'
 import StatusBadge from '../components/StatusBadge'
+import Timeline from '../components/Timeline'
 import type { Case } from '../types'
 
 // Verkstadens ärende: Vy 4 Se beslut (US-1.5) och Vy 8 Komplettera (US-1.4)
@@ -119,6 +120,8 @@ function WorkshopCasePage() {
           </form>
         </>
       )}
+
+      <Timeline caseId={claim.id} version={claim.status} />
 
       <div className="row">
         <Link className="button" to="/arenden">Tillbaka till mina ärenden</Link>

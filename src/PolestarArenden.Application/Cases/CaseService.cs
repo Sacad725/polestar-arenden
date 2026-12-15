@@ -136,6 +136,18 @@ public class CaseService
         return CaseMapper.ToDto(saved!);
     }
 
+
+    // US-3.2 Historik. Samma regel som för ärendet: andra verkstäder får 404 (MB-1).
+    public async Task<List<CaseEventDto>> GetEventsAsync(CurrentUser user, int caseId)
+    {
+        var claim = await GetVisibleAsync(user, caseId);
+        return claim.Events
+            .OrderBy(e => e.CreatedAt)
+            .ThenBy(e => e.Id)
+            .Select(CaseMapper.ToDto)
+            .ToList();
+    }
+
     private async Task<ClaimCase> GetVisibleAsync(CurrentUser user, int caseId)
     {
         var claim = await _cases.GetByIdAsync(caseId);

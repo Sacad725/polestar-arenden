@@ -41,4 +41,13 @@ public static class CaseMapper
         c.Status == CaseStatus.WaitingForWorkshop
             ? c.Events.LastOrDefault(e => e.EventType == EventType.InfoRequested)?.Comment
             : null);
+
+    public static CaseEventDto ToDto(CaseEvent e) => new(
+        e.CreatedAt,
+        e.User?.Name ?? "",
+        e.User?.Role.ToString() ?? "",
+        e.EventType.ToString(),
+        e.FromStatus?.ToString(),
+        e.ToStatus.ToString(),
+        e.Comment);
 }

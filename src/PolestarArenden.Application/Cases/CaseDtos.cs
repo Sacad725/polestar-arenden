@@ -110,3 +110,13 @@ public class ComplementRequest
     [MaxLength(2000, ErrorMessage = "Svaret är för långt")]
     public string? Reply { get; set; }
 }
+
+// US-3.2: en händelse i tidslinjen.
+public record CaseEventDto(
+    DateTime CreatedAt,
+    string UserName,
+    string UserRole,
+    string EventType,
+    string? FromStatus,
+    string ToStatus,
+    string? Comment);
