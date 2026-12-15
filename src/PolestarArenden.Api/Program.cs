@@ -13,6 +13,13 @@ using PolestarArenden.Infrastructure.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// Render säger vilken port appen ska lyssna på.
+var port = Environment.GetEnvironmentVariable("PORT");
+if (!string.IsNullOrEmpty(port))
+{
+    builder.WebHost.UseUrls($"http://0.0.0.0:{port}");
+}
+
 // JWT-nyckeln får inte ligga i repot. I drift sätts den med miljövariabeln Jwt__Key.
 // Lokalt och i tester skapas en slumpad nyckel när appen startar.
 var jwtKey = builder.Configuration["Jwt:Key"];
@@ -74,9 +81,20 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+// React-appen (byggd till wwwroot i Dockerfile) visas från samma adress som API:t.
+app.UseDefaultFiles();
+app.UseStaticFiles();
+
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
+
+// Alla sidor som inte är /api eller en fil går till React (t.ex. /arenden/5).
+// Okända /api-adresser ger fortfarande 404.
+app.MapFallbackToFile("{**path:regex(^(?!api/).*$)}", "index.html")
+    .WithMetadata(new HttpMethodMetadata(["GET"]))
+    .AllowAnonymous();
 
 app.Run();
 

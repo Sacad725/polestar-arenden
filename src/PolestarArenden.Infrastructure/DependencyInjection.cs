@@ -17,6 +17,14 @@ public static class DependencyInjection
         var provider = config["Database:Provider"] ?? "Sqlite";
         var connectionString = config.GetConnectionString("Default") ?? "Data Source=polestar.db";
 
+        // I drift (Render) finns DATABASE_URL. Då används Postgres.
+        var databaseUrl = config["DATABASE_URL"];
+        if (!string.IsNullOrWhiteSpace(databaseUrl))
+        {
+            provider = "Postgres";
+            connectionString = DatabaseUrl.ToNpgsql(databaseUrl);
+        }
+
         if (provider == "Postgres")
         {
             services.AddDbContext<AppDbContext, PostgresAppDbContext>(o => o.UseNpgsql(connectionString));

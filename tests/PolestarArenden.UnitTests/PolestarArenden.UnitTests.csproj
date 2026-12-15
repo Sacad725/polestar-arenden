@@ -21,6 +21,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\PolestarArenden.Application\PolestarArenden.Application.csproj" />
     <ProjectReference Include="..\..\src\PolestarArenden.Domain\PolestarArenden.Domain.csproj" />
+    <ProjectReference Include="..\..\src\PolestarArenden.Infrastructure\PolestarArenden.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>
