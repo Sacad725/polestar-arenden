@@ -90,9 +90,9 @@ app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
 
-// Alla sidor som inte är /api eller en fil går till React (t.ex. /arenden/5).
+// Alla sidor som inte är /api och inte en fil (t.ex. /assets/app.js) går till React, t.ex. /arenden/5.
 // Okända /api-adresser ger fortfarande 404.
-app.MapFallbackToFile("{**path:regex(^(?!api/).*$)}", "index.html")
+app.MapFallbackToFile("{**path:nonfile:regex(^(?!api/).*$)}", "index.html")
     .WithMetadata(new HttpMethodMetadata(["GET"]))
     .AllowAnonymous();
 
