@@ -12,7 +12,7 @@ import LoginPage from './pages/LoginPage'
 import MyCasesPage from './pages/MyCasesPage'
 import NewCasePage from './pages/NewCasePage'
 import QueuePage from './pages/QueuePage'
-import StartPage from './pages/StartPage'
+import StatisticsPage from './pages/StatisticsPage'
 import WorkshopCasePage from './pages/WorkshopCasePage'
 import { roleNames, type User } from './types'
 
@@ -70,7 +70,7 @@ function App() {
               )}
               {user.role === 'TeamLead' && (
                 <>
-                  <Route path="/statistik" element={<StartPage />} />
+                  <Route path="/statistik" element={<StatisticsPage />} />
                   <Route path="/alla-arenden" element={<AllCasesPage />} />
                   <Route path="/alla-arenden/:id" element={<CaseReadOnlyPage />} />
                 </>

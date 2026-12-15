@@ -36,6 +36,13 @@ public class CaseRepository : ICaseRepository
             .Where(c => c.Status == CaseStatus.Submitted && c.AssignedToId == null)
             .ToListAsync();
 
+    public Task<List<ClaimCase>> ListWithEventsAsync() =>
+        _db.ClaimCases
+            .Include(c => c.Events)
+            .Include(c => c.Decision).ThenInclude(d => d!.DecidedBy)
+            .AsNoTracking()
+            .ToListAsync();
+
     public async Task AddAsync(ClaimCase claim) => await _db.ClaimCases.AddAsync(claim);
 
     public Task SaveChangesAsync() => _db.SaveChangesAsync();

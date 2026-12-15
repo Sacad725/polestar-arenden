@@ -4,6 +4,7 @@ using Microsoft.Extensions.DependencyInjection;
 using PolestarArenden.Application.Auth;
 using PolestarArenden.Application.Cases;
 using PolestarArenden.Application.Common;
+using PolestarArenden.Application.Stats;
 using PolestarArenden.Infrastructure.Auth;
 using PolestarArenden.Infrastructure.Data;
 
@@ -32,6 +33,7 @@ public static class DependencyInjection
         services.AddScoped<AuthService>();
         services.AddScoped<ICaseRepository, CaseRepository>();
         services.AddScoped<CaseService>();
+        services.AddScoped<StatsService>();
         services.AddSingleton<IClock, SystemClock>();
 
         return services;

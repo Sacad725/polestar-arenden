@@ -29,5 +29,7 @@ public class FakeCaseRepository : ICaseRepository
     public Task<List<ClaimCase>> ListUnassignedSubmittedAsync() =>
         Task.FromResult(Cases.Where(c => c.Status == CaseStatus.Submitted && c.AssignedToId == null).ToList());
 
+    public Task<List<ClaimCase>> ListWithEventsAsync() => Task.FromResult(Cases.ToList());
+
     public Task SaveChangesAsync() => Task.CompletedTask;
 }
