@@ -20,4 +20,8 @@ public class StatsController : ControllerBase
     // US-3.1 Beslutstid: genomsnitt, median och andel inom 2 arbetsdagar.
     [HttpGet("decision-time")]
     public async Task<IActionResult> DecisionTime() => Ok(await _stats.GetDecisionTimeAsync());
+
+    // US-3.5 Beslutstid per handläggare. Handläggare får 403 (MB-5).
+    [HttpGet("per-handler")]
+    public async Task<IActionResult> PerHandler() => Ok(await _stats.GetPerHandlerAsync());
 }
