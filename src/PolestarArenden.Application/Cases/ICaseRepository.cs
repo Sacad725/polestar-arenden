@@ -15,5 +15,8 @@ public interface ICaseRepository
     // Alla ärenden med historik och beslut, för statistik.
     Task<List<ClaimCase>> ListWithEventsAsync();
     Task AddAsync(ClaimCase claim);
+
+    // US-3.6: ett beslut som teamledaren skickar tillbaka tas bort, så att handläggaren kan besluta igen.
+    void RemoveDecision(Decision decision);
     Task SaveChangesAsync();
 }

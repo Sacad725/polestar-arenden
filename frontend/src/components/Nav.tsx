@@ -7,6 +7,7 @@ const links: Record<Role, { to: string; label: string }[]> = {
   Handler: [{ to: '/ko', label: 'Kö' }],
   TeamLead: [
     { to: '/statistik', label: 'Statistik' },
+    { to: '/att-godkanna', label: 'Att godkänna' },
     { to: '/alla-arenden', label: 'Alla ärenden' },
   ],
 }

@@ -4,6 +4,7 @@ namespace PolestarArenden.Application.Cases;
 
 public static class CaseMapper
 {
+    // Beslutet visas i listan först när det är klart, inte när det väntar på teamledaren (US-3.6).
     public static CaseListItemDto ToListItem(ClaimCase c) => new(
         c.Id,
         c.CaseNumber,
@@ -14,9 +15,10 @@ public static class CaseMapper
         c.CarStaysAtWorkshop,
         c.AssignedTo?.Name,
         c.SubmittedAt,
-        c.Decision?.Outcome.ToString());
+        c.Status == CaseStatus.Decided ? c.Decision?.Outcome.ToString() : null);
 
-    public static CaseDto ToDto(ClaimCase c) => new(
+    // showPendingDecision = false: verkstaden ser inte beslutet förrän teamledaren har godkänt det (US-3.6).
+    public static CaseDto ToDto(ClaimCase c, bool showPendingDecision = true) => new(
         c.Id,
         c.CaseNumber,
         c.Workshop?.Name ?? "",
@@ -32,12 +34,14 @@ public static class CaseMapper
         c.CarStaysAtWorkshop,
         c.Status.ToString(),
         c.SubmittedAt,
-        c.Decision == null ? null : new DecisionDto(
+        c.Decision == null || (!showPendingDecision && c.Status != CaseStatus.Decided) ? null : new DecisionDto(
             c.Decision.Outcome.ToString(),
             c.Decision.ApprovedAmount,
             c.Decision.Motivation,
             c.Decision.DecidedBy?.Name ?? "",
-            c.Decision.DecidedAt),
+            c.Decision.DecidedAt,
+            c.Decision.ApprovedByTeamLead?.Name,
+            c.Decision.ApprovedByTeamLeadAt),
         c.Status == CaseStatus.WaitingForWorkshop
             ? c.Events.LastOrDefault(e => e.EventType == EventType.InfoRequested)?.Comment
             : null);

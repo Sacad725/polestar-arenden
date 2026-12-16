@@ -28,5 +28,7 @@ public enum EventType
     Assigned,      // Taget
     InfoRequested, // Begärt komplettering
     Complemented,  // Kompletterat
-    Decided        // Beslutat
+    Decided,          // Beslutat
+    TeamLeadApproved, // Teamledaren godkände (US-3.6)
+    TeamLeadReturned  // Teamledaren skickade tillbaka till handläggaren (US-3.6)
 }

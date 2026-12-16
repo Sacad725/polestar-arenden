@@ -55,9 +55,9 @@ public static class CaseFlow
     }
 
     // Johan skapar ett ärende och Aisha tar det. Returnerar id och Aishas klient.
-    public static async Task<(int Id, HttpClient Aisha)> CreateAssignedCaseAsync(this TestApiFactory factory)
+    public static async Task<(int Id, HttpClient Aisha)> CreateAssignedCaseAsync(this TestApiFactory factory, decimal cost = 8500)
     {
-        var id = await factory.CreateCaseAsync();
+        var id = await factory.CreateCaseAsync(cost);
         var aisha = await factory.LoginAsync(TestHelpers.Aisha);
         (await aisha.PostAsync($"/api/cases/{id}/assign", null)).EnsureSuccessStatusCode();
         return (id, aisha);

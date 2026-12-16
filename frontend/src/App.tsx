@@ -5,6 +5,7 @@ import { api, getToken, setToken } from './api'
 import { UserContext } from './auth'
 import Nav from './components/Nav'
 import AllCasesPage from './pages/AllCasesPage'
+import ApprovalsPage from './pages/ApprovalsPage'
 import CaseReadOnlyPage from './pages/CaseReadOnlyPage'
 import HandlerCasePage from './pages/HandlerCasePage'
 import HomeRedirect from './pages/HomeRedirect'
@@ -71,6 +72,7 @@ function App() {
               {user.role === 'TeamLead' && (
                 <>
                   <Route path="/statistik" element={<StatisticsPage />} />
+                  <Route path="/att-godkanna" element={<ApprovalsPage />} />
                   <Route path="/alla-arenden" element={<AllCasesPage />} />
                   <Route path="/alla-arenden/:id" element={<CaseReadOnlyPage />} />
                 </>

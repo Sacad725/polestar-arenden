@@ -159,6 +159,12 @@ namespace PolestarArenden.Infrastructure.Migrations.Postgres
                         .HasPrecision(12, 2)
                         .HasColumnType("numeric(12,2)");
 
+                    b.Property<DateTime?>("ApprovedByTeamLeadAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int?>("ApprovedByTeamLeadId")
+                        .HasColumnType("integer");
+
                     b.Property<int>("CaseId")
                         .HasColumnType("integer");
 
@@ -179,6 +185,8 @@ namespace PolestarArenden.Infrastructure.Migrations.Postgres
                         .HasColumnType("character varying(30)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("ApprovedByTeamLeadId");
 
                     b.HasIndex("CaseId")
                         .IsUnique();
@@ -296,6 +304,11 @@ namespace PolestarArenden.Infrastructure.Migrations.Postgres
 
             modelBuilder.Entity("PolestarArenden.Domain.Entities.Decision", b =>
                 {
+                    b.HasOne("PolestarArenden.Domain.Entities.User", "ApprovedByTeamLead")
+                        .WithMany()
+                        .HasForeignKey("ApprovedByTeamLeadId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.HasOne("PolestarArenden.Domain.Entities.ClaimCase", null)
                         .WithOne("Decision")
                         .HasForeignKey("PolestarArenden.Domain.Entities.Decision", "CaseId")
@@ -307,6 +320,8 @@ namespace PolestarArenden.Infrastructure.Migrations.Postgres
                         .HasForeignKey("DecidedById")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
+
+                    b.Navigation("ApprovedByTeamLead");
 
                     b.Navigation("DecidedBy");
                 });

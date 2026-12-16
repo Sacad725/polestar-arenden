@@ -61,11 +61,12 @@ och Lina har de med jämna nummer.
 
 - **Verkstad:** skapa ärende, se sina egna ärenden, komplettera när handläggaren frågar, se beslut och motivering.
 - **Handläggare:** se kön (äldst först, och bilar som står kvar på verkstaden överst), ta ett ärende, besluta med motivering eller begära komplettering.
-- **Teamledare:** se alla ärenden med historik, och statistik över beslutstiden (också per handläggare).
+- **Teamledare:** se alla ärenden med historik, statistik över beslutstiden (också per handläggare),
+  och godkänna eller skicka tillbaka beslut över 20 000 kr (US-3.6).
 
-Alla Must-stories och alla sex missbruksberättelser är klara. Jag byggde också US-3.5 (Should),
-eftersom MB-5 behöver den. Övriga Should och Could är inte byggda, till exempel att teamledaren
-godkänner stora belopp (US-3.6). De ligger kvar i Backlog.
+Alla Must-stories och alla sex missbruksberättelser är klara. US-3.6 blev Must efter lärarens feedback på Del A,
+eftersom kunden sa i tråden att belopp över 20 000 kr kräver teamledarens godkännande. Jag byggde också US-3.5 (Should),
+eftersom MB-5 behöver den. Övriga Should och Could är inte byggda. De ligger kvar i Backlog.
 
 ### Teknik
 
@@ -110,7 +111,7 @@ Vill du börja om med ny testdata? Stoppa API:t, ta bort `src/PolestarArenden.Ap
 dotnet test PolestarArenden.slnx
 ```
 
-Det finns 42 enhetstester och 81 integrationstester (med WebApplicationFactory).
+Det finns 51 enhetstester och 89 integrationstester (med WebApplicationFactory).
 Testerna går igenom acceptanskriterierna i varje story. Varje missbruksberättelse har egna tester:
 
 | MB | Vad som ska nekas | Tester |

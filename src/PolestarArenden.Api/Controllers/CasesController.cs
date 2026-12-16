@@ -44,6 +44,12 @@ public class CasesController : ControllerBase
     public async Task<IActionResult> Decide(int id, DecideRequest request) =>
         Ok(await _cases.DecideAsync(User.ToCurrentUser(), id, request));
 
+    // US-3.6 Godkänna eller skicka tillbaka ett beslut över 20 000 kr. Bara teamledare (handläggare får 403).
+    [HttpPost("{id:int}/teamlead-approval")]
+    [Authorize(Roles = "TeamLead")]
+    public async Task<IActionResult> TeamLeadApproval(int id, TeamLeadApprovalRequest request) =>
+        Ok(await _cases.TeamLeadApprovalAsync(User.ToCurrentUser(), id, request));
+
     // US-2.4 Begära komplettering. Bara handläggare.
     [HttpPost("{id:int}/request-info")]
     [Authorize(Roles = "Handler")]

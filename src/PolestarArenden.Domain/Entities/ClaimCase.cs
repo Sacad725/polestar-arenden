@@ -5,6 +5,9 @@ namespace PolestarArenden.Domain.Entities;
 // Ett ärende om garanti eller goodwill från en verkstad.
 public class ClaimCase
 {
+    // US-3.6: belopp över 20 000 kr kräver teamledarens godkännande (kundens svar i tråden).
+    public const decimal TeamLeadLimit = 20_000m;
+
     public int Id { get; set; }
     public string CaseNumber { get; set; } = "";
 
@@ -82,6 +85,10 @@ public class ClaimCase
         {
             throw new ForbiddenException("Bara den ansvariga handläggaren kan besluta");
         }
+        if (Status == CaseStatus.WaitingForTeamLead)
+        {
+            throw new ConflictException("Ärendet väntar på teamledaren");
+        }
         if (Status != CaseStatus.InProgress)
         {
             throw new ConflictException("Ärendet kan inte beslutas när det väntar på verkstaden");
@@ -111,7 +118,54 @@ public class ClaimCase
             DecidedById = handlerId,
             DecidedAt = now,
         };
-        AddEvent(handlerId, EventType.Decided, CaseStatus.Decided, null, now);
+
+        // US-3.6: över 20 000 kr väntar beslutet på teamledaren innan det blir Beslutat.
+        var newStatus = NeedsTeamLead(outcome, approvedAmount) ? CaseStatus.WaitingForTeamLead : CaseStatus.Decided;
+        AddEvent(handlerId, EventType.Decided, newStatus, null, now);
+    }
+
+    // Beloppet som Polestar betalar: hela kostnaden vid Godkänt, beloppet vid Delvis godkänt, inget vid Avslaget.
+    private bool NeedsTeamLead(DecisionOutcome outcome, decimal? approvedAmount)
+    {
+        var amount = outcome switch
+        {
+            DecisionOutcome.Approved => EstimatedCost,
+            DecisionOutcome.PartiallyApproved => approvedAmount ?? 0,
+            _ => 0,
+        };
+        return amount > TeamLeadLimit;
+    }
+
+
+    // US-3.6 Teamledaren godkänner ett stort belopp. Beslutet blir klart och teamledarens namn sparas.
+    public void ApproveByTeamLead(int teamLeadId, DateTime now)
+    {
+        if (Status != CaseStatus.WaitingForTeamLead || Decision == null)
+        {
+            throw new ConflictException("Ärendet väntar inte på teamledaren");
+        }
+
+        Decision.ApprovedByTeamLeadId = teamLeadId;
+        Decision.ApprovedByTeamLeadAt = now;
+        AddEvent(teamLeadId, EventType.TeamLeadApproved, CaseStatus.Decided, null, now);
+    }
+
+
+    // US-3.6 och UC-6 alternativt flöde: teamledaren skickar tillbaka. Ärendet går tillbaka till samma handläggare,
+    // som kan besluta igen. Returnerar beslutet som ska tas bort. Det syns i historiken vem som gjorde vad.
+    public Decision ReturnByTeamLead(int teamLeadId, string? comment, DateTime now)
+    {
+        if (Status != CaseStatus.WaitingForTeamLead || Decision == null)
+        {
+            throw new ConflictException("Ärendet väntar inte på teamledaren");
+        }
+
+        var removed = Decision;
+        Decision = null;
+        FinalType = null;
+        AddEvent(teamLeadId, EventType.TeamLeadReturned, CaseStatus.InProgress,
+            string.IsNullOrWhiteSpace(comment) ? null : comment.Trim(), now);
+        return removed;
     }
 
 

@@ -98,6 +98,9 @@ export interface Decision {
   motivation: string
   decidedByName: string
   decidedAt: string
+  // US-3.6: bara när teamledaren har godkänt ett belopp över 20 000 kr.
+  approvedByTeamLeadName: string | null
+  approvedByTeamLeadAt: string | null
 }
 
 export const outcomeNames: Record<DecisionOutcome, string> = {
@@ -110,7 +113,7 @@ export interface CaseEvent {
   createdAt: string
   userName: string
   userRole: Role
-  eventType: 'Created' | 'Assigned' | 'InfoRequested' | 'Complemented' | 'Decided'
+  eventType: 'Created' | 'Assigned' | 'InfoRequested' | 'Complemented' | 'Decided' | 'TeamLeadApproved' | 'TeamLeadReturned'
   fromStatus: CaseStatus | null
   toStatus: CaseStatus
   comment: string | null
@@ -122,4 +125,9 @@ export const eventNames: Record<CaseEvent['eventType'], string> = {
   InfoRequested: 'Begärde komplettering',
   Complemented: 'Kompletterade',
   Decided: 'Beslutade',
+  TeamLeadApproved: 'Godkände beslutet',
+  TeamLeadReturned: 'Skickade tillbaka beslutet',
 }
+
+// US-3.6: belopp över 20 000 kr kräver teamledarens godkännande (kundens svar i tråden).
+export const TEAM_LEAD_LIMIT = 20_000

@@ -73,6 +73,7 @@ public class AppDbContext : DbContext
             e.Property(d => d.ApprovedAmount).HasPrecision(12, 2);
             e.Property(d => d.Motivation).HasMaxLength(2000).IsRequired();
             e.HasOne(d => d.DecidedBy).WithMany().HasForeignKey(d => d.DecidedById).OnDelete(DeleteBehavior.Restrict);
+            e.HasOne(d => d.ApprovedByTeamLead).WithMany().HasForeignKey(d => d.ApprovedByTeamLeadId).OnDelete(DeleteBehavior.Restrict);
         });
     }
 }

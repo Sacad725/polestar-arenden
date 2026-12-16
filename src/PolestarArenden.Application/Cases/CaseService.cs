@@ -82,8 +82,9 @@ public class CaseService
 
     // Ett ärende. MB-1: en verkstad som frågar efter en annan verkstads ärende får 404,
     // så att den inte ens får veta att ärendet finns.
+    // US-3.6: verkstaden ser beslutet först när det är klart, inte medan det väntar på teamledaren.
     public async Task<CaseDto> GetAsync(CurrentUser user, int caseId) =>
-        CaseMapper.ToDto(await GetVisibleAsync(user, caseId));
+        CaseMapper.ToDto(await GetVisibleAsync(user, caseId), showPendingDecision: user.Role != Role.Workshop);
 
     // US-2.3 Besluta med motivering.
     public async Task<CaseDto> DecideAsync(CurrentUser user, int caseId, DecideRequest request)
@@ -95,6 +96,31 @@ public class CaseService
 
         var claim = await _cases.GetByIdAsync(caseId) ?? throw new NotFoundException();
         claim.Decide(user.Id, request.Outcome!.Value, request.ApprovedAmount, request.Motivation, _clock.UtcNow);
+        await _cases.SaveChangesAsync();
+
+        var saved = await _cases.GetByIdAsync(caseId);
+        return CaseMapper.ToDto(saved!);
+    }
+
+
+    // US-3.6 Teamledaren godkänner eller skickar tillbaka ett beslut över 20 000 kr.
+    public async Task<CaseDto> TeamLeadApprovalAsync(CurrentUser user, int caseId, TeamLeadApprovalRequest request)
+    {
+        if (user.Role != Role.TeamLead)
+        {
+            throw new ForbiddenException();
+        }
+
+        var claim = await _cases.GetByIdAsync(caseId) ?? throw new NotFoundException();
+        if (request.Approve!.Value)
+        {
+            claim.ApproveByTeamLead(user.Id, _clock.UtcNow);
+        }
+        else
+        {
+            var removed = claim.ReturnByTeamLead(user.Id, request.Comment, _clock.UtcNow);
+            _cases.RemoveDecision(removed);
+        }
         await _cases.SaveChangesAsync();
 
         var saved = await _cases.GetByIdAsync(caseId);
