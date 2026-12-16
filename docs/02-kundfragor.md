@@ -28,7 +28,7 @@ Beslutstid per handläggare blev US-3.5 (Should, bara teamledaren).
 
 | Detalj i lösningen | Bygger på |
 |---|---|
-| Teamledaren ställer själv in gränsen för "stort belopp" i en inställning. | Svar 1: teamledaren godkänner stora belopp. |
+| Belopp över 20 000 kr kräver teamledarens godkännande. | Svar 1: teamledaren godkänner stora belopp. Kunden sa i tråden två gånger att gränsen är 20 000 kr. |
 | Tiden hos teamledaren räknas i beslutstiden. | Svar 7: bara tiden hos verkstaden räknas bort. |
 | Handläggare ser ingen beslutstid per handläggare, inte heller sin egen. | Förtydligandet: bara teamledaren ser den. |
 | Ett beslut kan inte ändras i version 1. Allt sparas i historiken. | Svar 6: ett beslut får aldrig ändras utan att det syns. |

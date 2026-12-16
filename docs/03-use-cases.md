@@ -82,7 +82,7 @@ flowchart LR
   4. Handläggaren väljer beslut: Godkänt, Delvis godkänt (med belopp) eller Avslaget.
   5. Handläggaren skriver en motivering och sparar.
   6. Status blir **Beslutat**. Klockan stannar. Verkstaden ser beslutet.
-- **Alternativt flöde:** Beloppet är större än gränsen. Status blir **Väntar på teamledare** (UC-6).
+- **Alternativt flöde:** Beloppet är över 20 000 kr. Status blir **Väntar på teamledare** (UC-6).
 - **Felflöden:**
   - Motivering saknas. Systemet nekar.
   - Delvis godkänt utan belopp, eller med ett belopp som är större än kostnaden. Systemet nekar.
