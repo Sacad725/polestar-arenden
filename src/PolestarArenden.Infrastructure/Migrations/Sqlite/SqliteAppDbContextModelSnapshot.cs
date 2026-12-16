@@ -148,6 +148,12 @@ namespace PolestarArenden.Infrastructure.Migrations.Sqlite
                         .HasPrecision(12, 2)
                         .HasColumnType("TEXT");
 
+                    b.Property<DateTime?>("ApprovedByTeamLeadAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int?>("ApprovedByTeamLeadId")
+                        .HasColumnType("INTEGER");
+
                     b.Property<int>("CaseId")
                         .HasColumnType("INTEGER");
 
@@ -168,6 +174,8 @@ namespace PolestarArenden.Infrastructure.Migrations.Sqlite
                         .HasColumnType("TEXT");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("ApprovedByTeamLeadId");
 
                     b.HasIndex("CaseId")
                         .IsUnique();
@@ -281,6 +289,11 @@ namespace PolestarArenden.Infrastructure.Migrations.Sqlite
 
             modelBuilder.Entity("PolestarArenden.Domain.Entities.Decision", b =>
                 {
+                    b.HasOne("PolestarArenden.Domain.Entities.User", "ApprovedByTeamLead")
+                        .WithMany()
+                        .HasForeignKey("ApprovedByTeamLeadId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.HasOne("PolestarArenden.Domain.Entities.ClaimCase", null)
                         .WithOne("Decision")
                         .HasForeignKey("PolestarArenden.Domain.Entities.Decision", "CaseId")
@@ -292,6 +305,8 @@ namespace PolestarArenden.Infrastructure.Migrations.Sqlite
                         .HasForeignKey("DecidedById")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
+
+                    b.Navigation("ApprovedByTeamLead");
 
                     b.Navigation("DecidedBy");
                 });

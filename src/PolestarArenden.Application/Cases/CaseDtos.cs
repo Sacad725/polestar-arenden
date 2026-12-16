@@ -81,7 +81,18 @@ public class DecideRequest
     public string? Motivation { get; set; }
 }
 
-public record DecisionDto(string Outcome, decimal? ApprovedAmount, string Motivation, string DecidedByName, DateTime DecidedAt);
+public record DecisionDto(string Outcome, decimal? ApprovedAmount, string Motivation, string DecidedByName, DateTime DecidedAt,
+    string? ApprovedByTeamLeadName = null, DateTime? ApprovedByTeamLeadAt = null);
+
+// US-3.6: teamledaren godkänner (true) eller skickar tillbaka (false). Kommentaren är frivillig.
+public class TeamLeadApprovalRequest
+{
+    [Required(ErrorMessage = "Välj godkänn eller skicka tillbaka")]
+    public bool? Approve { get; set; }
+
+    [MaxLength(2000, ErrorMessage = "Kommentaren är för lång")]
+    public string? Comment { get; set; }
+}
 
 // US-2.4: vad handläggaren behöver från verkstaden.
 public class RequestInfoRequest

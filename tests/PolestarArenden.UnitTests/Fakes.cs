@@ -31,5 +31,9 @@ public class FakeCaseRepository : ICaseRepository
 
     public Task<List<ClaimCase>> ListWithEventsAsync() => Task.FromResult(Cases.ToList());
 
+    public List<Decision> RemovedDecisions { get; } = new();
+
+    public void RemoveDecision(Decision decision) => RemovedDecisions.Add(decision);
+
     public Task SaveChangesAsync() => Task.CompletedTask;
 }

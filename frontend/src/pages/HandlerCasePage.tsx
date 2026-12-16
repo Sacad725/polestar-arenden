@@ -6,7 +6,7 @@ import CaseFacts from '../components/CaseFacts'
 import FieldError from '../components/FieldError'
 import StatusBadge from '../components/StatusBadge'
 import Timeline from '../components/Timeline'
-import { formatKr, outcomeNames, type Case, type DecisionOutcome } from '../types'
+import { formatKr, outcomeNames, TEAM_LEAD_LIMIT, type Case, type DecisionOutcome } from '../types'
 
 // Vy 6 – Ärende och beslut (US-2.3)
 function HandlerCasePage() {
@@ -102,10 +102,12 @@ function HandlerCasePage() {
       <CaseFacts c={claim} />
 
       {claim.decision && (
-        <div className="success">
+        <div className={claim.status === 'WaitingForTeamLead' ? 'warn' : 'success'}>
           <b>Beslut sparat:</b> {outcomeNames[claim.decision.outcome]}
-          {claim.decision.approvedAmount != null && `, ${formatKr(claim.decision.approvedAmount)}`}.
-          Verkstaden ser nu beslutet och motiveringen.
+          {claim.decision.approvedAmount != null && `, ${formatKr(claim.decision.approvedAmount)}`}.{' '}
+          {claim.status === 'WaitingForTeamLead'
+            ? `Beloppet är över ${formatKr(TEAM_LEAD_LIMIT)}, så teamledaren måste godkänna beslutet innan verkstaden ser det.`
+            : 'Verkstaden ser nu beslutet och motiveringen.'}
           <br /><b>Motivering:</b> {claim.decision.motivation}
         </div>
       )}
@@ -162,7 +164,9 @@ function HandlerCasePage() {
               {saving ? 'Sparar…' : 'Spara beslut'}
             </button>
           </div>
-          <p className="note">Ett beslut kan inte ändras i efterhand.</p>
+          <p className="note">
+            Ett beslut kan inte ändras i efterhand. Över {formatKr(TEAM_LEAD_LIMIT)} måste teamledaren godkänna beslutet.
+          </p>
         </form>
       )}
 

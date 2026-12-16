@@ -19,6 +19,7 @@ public class CaseRepository : ICaseRepository
             .Include(c => c.CreatedBy)
             .Include(c => c.AssignedTo)
             .Include(c => c.Decision).ThenInclude(d => d!.DecidedBy)
+            .Include(c => c.Decision).ThenInclude(d => d!.ApprovedByTeamLead)
             .Include(c => c.Events.OrderBy(ev => ev.CreatedAt)).ThenInclude(ev => ev.User)
             .FirstOrDefaultAsync(c => c.Id == id);
 
@@ -44,6 +45,8 @@ public class CaseRepository : ICaseRepository
             .ToListAsync();
 
     public async Task AddAsync(ClaimCase claim) => await _db.ClaimCases.AddAsync(claim);
+
+    public void RemoveDecision(Decision decision) => _db.Decisions.Remove(decision);
 
     public Task SaveChangesAsync() => _db.SaveChangesAsync();
 }
