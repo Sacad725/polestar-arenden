@@ -24,6 +24,19 @@ Kunden svarade i samma tråd och skickade sedan ett förtydligande om fråga 10.
 Verkstad får 403 på all statistik, och handläggare får 403 på statistik per handläggare (MB-3, MB-5).
 Beslutstid per handläggare blev US-3.5 (Should, bara teamledaren).
 
+## Fler svar från kunden i tråden
+
+Kunden svarade också på andra frågor i samma tråd. De svaren gäller också mitt case.
+För varje svar skriver jag vad det ändrade, eller varför det inte är med i version 1.
+
+| Ämne | Kundens svar | Vad svaret ändrade, eller varför det inte är med |
+|---|---|---|
+| Utkast | Utkast är bra, eftersom verkstaden ofta samlar information under dagen. Flödet börjar med Utkast → Inskickat. | **Inte med i version 1** (Should). Kundens tre viktigaste saker är att skapa ärende, besluta med motivering och se beslutstiden (svar 5). I version 1 skickas ärendet in direkt när verkstaden sparar. |
+| Interna anteckningar | Handläggarna kan skriva interna anteckningar som verkstaden inte ser. | **Inte med i version 1** (Should). Motiveringen och historiken räcker för de tre viktigaste sakerna. |
+| Kommentarer i ärendet | En kommentarstråd i ärendet. Ingen chatt i realtid. | **Inte med i version 1** (Should). I version 1 skriver handläggaren och verkstaden till varandra genom komplettering (US-2.4 och US-1.4). |
+| Öppna ett beslutat ärende igen | Handläggaren kan öppna ett beslutat ärende igen om ny information kommer. Det syns i historiken. | **Inte med i version 1** (Could). Ett beslut får aldrig ändras utan att det syns (svar 6). Om det byggs senare ska det synas i historiken. |
+| Varning för samma chassinummer | Visa en varning om det redan finns ett öppet ärende på samma chassinummer. Inget stopp. | **Inte med i version 1** (Should). Det ska bli en varning och inget stopp, så att verkstaden ändå kan skicka in ärendet. |
+
 ## Hur jag använde svaren i detaljerna
 
 | Detalj i lösningen | Bygger på |
