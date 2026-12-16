@@ -30,7 +30,7 @@ Dessutom finns det som behövs för att det ska vara säkert (fråga 6).
 | US-3.3 | E3 Uppföljning | Antal ärenden per verkstad | Teamledare | Should | S | UC-5 | Vy 7 | [#21](https://github.com/Sacad725/polestar-arenden/issues/21) |
 | US-3.4 | E3 Uppföljning | Samma fel på samma modell | Teamledare | Could | M | UC-5 | Vy 7 | [#22](https://github.com/Sacad725/polestar-arenden/issues/22) |
 | US-3.5 | E3 Uppföljning | Beslutstid per handläggare | Teamledare | Should | S | UC-5 | Vy 7 | [#23](https://github.com/Sacad725/polestar-arenden/issues/23) |
-| US-3.6 | E3 Uppföljning | Godkänna stort belopp | Teamledare | Should | M | UC-6 | Vy 9 | [#24](https://github.com/Sacad725/polestar-arenden/issues/24) |
+| US-3.6 | E3 Uppföljning | Godkänna stort belopp | Teamledare | Must | M | UC-6 | Vy 9 | [#24](https://github.com/Sacad725/polestar-arenden/issues/24) |
 | US-4.1 | E4 Inloggning och säkerhet | Logga in med roll | Alla | Must | M | UC-0 | Vy 1 | [#25](https://github.com/Sacad725/polestar-arenden/issues/25) |
 | US-4.2 | E4 Inloggning och säkerhet | Betalning av beslut | Alla | Won't | L | – | – | [#26](https://github.com/Sacad725/polestar-arenden/issues/26) |
 | US-4.3 | E4 Inloggning och säkerhet | Bilägaren loggar in | Alla | Won't | L | – | – | [#27](https://github.com/Sacad725/polestar-arenden/issues/27) |
@@ -130,9 +130,9 @@ Missbruksberättelserna (MB-1 till MB-6) hör till epic **E4 Inloggning och säk
 - [ ] **Givet** att jag är teamledare **när** jag öppnar statistiken **så** ser jag beslutstid per handläggare.
 - [ ] **Givet** att jag är handläggare **när** jag anropar samma statistik **så** får jag 403 (MB-5).
 
-### US-3.6 Godkänna stort belopp (Should)
+### US-3.6 Godkänna stort belopp (Must)
 **Som** teamledare **vill jag** godkänna beslut med stora belopp **så att** dyra beslut kontrolleras två gånger.
-- [ ] **Givet** att ett beslut har ett belopp över gränsen (gränsen ställs in av teamledaren) **när** handläggaren sparar **så** blir status Väntar på teamledare.
+- [ ] **Givet** att ett beslut har ett belopp över 20 000 kr **när** handläggaren sparar **så** blir status Väntar på teamledare.
 - [ ] **Givet** att jag är teamledare **när** jag godkänner **så** blir status Beslutat och mitt namn sparas.
 - [ ] **Givet** att en handläggare försöker godkänna **när** anropet görs **så** nekas det med 403.
 
