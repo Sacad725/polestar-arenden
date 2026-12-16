@@ -43,6 +43,9 @@ flowchart LR
 - **Väntar på verkstad:** handläggaren behöver mer information. Klockan stannar.
 - **Väntar på teamledare:** beloppet är stort. Teamledaren måste godkänna.
 - **Beslutat:** klart.
+- **Utkast:** kunden ville ha det (svar i tråden), men det är **inte med i version 1**. Kundens tre viktigaste saker
+  är att skapa ärende, besluta med motivering och se beslutstiden (svar 5). I version 1 blir ärendet Inskickat direkt.
+  Se [02-kundfragor](02-kundfragor.md#fler-svar-från-kunden-i-tråden).
 
 ---
 
@@ -127,9 +130,12 @@ flowchart LR
 - **Aktörer:** Alla roller (verkstaden bara för sina egna ärenden)
 - **Förvillkor:** Användaren får se ärendet.
 - **Huvudflöde:** Användaren öppnar ett ärende och ser en lista: vem gjorde vad och när.
+- **Alternativt flöde:** Ärendet är nytt. Historiken visar bara en rad: Skapat.
 - **Felflöde:** En verkstad öppnar en annan verkstads ärende. Systemet säger att ärendet inte finns (MB-1).
 
 ## UC-0 Logga in
 - **Aktör:** Alla roller
+- **Förvillkor:** Användaren har ett konto. En admin på Polestar skapar konton. I version 1 finns färdiga testkonton (svar i tråden).
 - **Huvudflöde:** Användaren skriver e-post och lösenord och kommer till sin startsida.
+- **Alternativt flöde:** Användaren är redan inloggad. Systemet visar startsidan direkt.
 - **Felflöde:** Fel lösenord. Systemet visar "Fel e-post eller lösenord".
