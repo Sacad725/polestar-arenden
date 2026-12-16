@@ -5,20 +5,23 @@
 
 ## Företaget
 
-Polestar säljer elbilar. Bilarna är dyra premiumbilar. Huvudkontoret ligger i Torslanda i Göteborg.
+Polestar säljer elbilar. Bilarna är dyra premiumbilar. Huvudkontoret ligger i Torslanda i Göteborg ([källa](https://www.volvocars.com/se/media/press-releases/FA8874A1F9716C46/)).
 
 Polestar säljer bilarna mest på nätet. Polestar har inga egna verkstäder.
-Service görs på verkstäder som samarbetar med Volvo Cars. I Sverige finns fler än 140 sådana verkstäder.
+Service görs på verkstäder som samarbetar med Volvo Cars. I Sverige finns fler än 140 sådana verkstäder ([källa](https://www.polestar.com/se/owning-a-polestar/service-points/)).
 
 Därför måste Polestar och verkstaden prata med varandra när en bil har ett fel. De måste bestämma vem som betalar:
 - **Garanti:** felet täcks av garantin.
 - **Goodwill:** garantin har gått ut, men Polestar vill ändå hjälpa kunden.
 
-Polestar jobbar också för klimatet. De säger att utsläppen per bil har minskat med 31 procent på fem år.
+Polestar jobbar också för klimatet. De säger att utsläppen per bil har minskat med 31 procent på fem år ([källa](https://www.polestar.com/se/news/no-headlines-sustainability-report-2025)).
 
 ### Källor
 - Case-texten "Inlämningsuppgift 1 – Case: Polestar" på Learnpoint.
 - Kundens svar på mina frågor på Learnpoint (se [02-kundfragor](02-kundfragor.md)).
+- Polestar invigde huvudkontoret i Göteborg: https://www.volvocars.com/se/media/press-releases/FA8874A1F9716C46/
+- Polestar: serviceställen: https://www.polestar.com/se/owning-a-polestar/service-points/
+- Polestar: hållbarhetsrapport 2025: https://www.polestar.com/se/news/no-headlines-sustainability-report-2025
 - Polestars webbplats: https://www.polestar.com/se/
 
 ## Intressenter
