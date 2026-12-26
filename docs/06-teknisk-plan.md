@@ -70,7 +70,7 @@ erDiagram
 **Status (enum):** `Submitted` (Inskickat), `InProgress` (Under handläggning), `WaitingForWorkshop` (Väntar på verkstad),
 `WaitingForTeamLead` (Väntar på teamledare), `Decided` (Beslutat).
 
-**Gränsen för stort belopp** sparas som en inställning (`LargeAmountLimit`) som teamledaren ändrar.
+**Gränsen för stort belopp** är fast, 20 000 kr (`ClaimCase.TeamLeadLimit`). Teamledaren kan inte ändra den (kundsvar i tråden).
 
 **Beslutstid** sparas inte som ett fält. Den räknas ut från `CaseEvent`: summan av tiden i statusarna
 Submitted, InProgress och WaitingForTeamLead, räknat i vardagar (mån–fre). Tiden i WaitingForWorkshop räknas inte med (kundsvar 4 och 7).
