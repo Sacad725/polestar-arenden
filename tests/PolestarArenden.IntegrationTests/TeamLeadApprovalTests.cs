@@ -122,6 +122,26 @@ public class TeamLeadApprovalTests : IClassFixture<TestApiFactory>
         Assert.Equal("TeamLeadReturned", events.EnumerateArray().Last().GetProperty("eventType").GetString());
     }
 
+    // Komplettering Del B, punkt 5: verkstaden ser inte teamledarens kommentar till handläggaren.
+    [Fact]
+    public async Task Verkstaden_ser_inte_teamledarens_kommentar_i_historiken()
+    {
+        var (id, aisha) = await LargeDecisionAsync();
+        var charlie = await _factory.LoginAsync(TestHelpers.Charlie);
+        (await charlie.PostAsJsonAsync($"/api/cases/{id}/teamlead-approval",
+            new { approve = false, comment = "Kontrollera kostnaden." })).EnsureSuccessStatusCode();
+        var johan = await _factory.LoginAsync(TestHelpers.Johan);
+
+        var forWorkshop = await johan.GetFromJsonAsync<JsonElement>($"/api/cases/{id}/events");
+        var forHandler = await aisha.GetFromJsonAsync<JsonElement>($"/api/cases/{id}/events");
+
+        var returned = forWorkshop.EnumerateArray().Single(e => e.GetProperty("eventType").GetString() == "TeamLeadReturned");
+        Assert.Equal(JsonValueKind.Null, returned.GetProperty("comment").ValueKind);
+        Assert.DoesNotContain("Kontrollera kostnaden.", forWorkshop.GetRawText());
+        Assert.DoesNotContain("Täcks av garantin.", forWorkshop.GetRawText());
+        Assert.Contains("Kontrollera kostnaden.", forHandler.GetRawText());
+    }
+
     [Fact]
     public async Task Godkanna_arende_som_inte_vantar_ger_409()
     {

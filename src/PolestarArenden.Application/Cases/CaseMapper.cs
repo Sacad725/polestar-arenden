@@ -46,6 +46,25 @@ public static class CaseMapper
             ? c.Events.LastOrDefault(e => e.EventType == EventType.InfoRequested)?.Comment
             : null);
 
+    // US-3.2 Historiken. Verkstaden ser vem som gjorde vad och när, men inte den interna texten:
+    // teamledarens kommentar till handläggaren, och beslutstext som inte är det slutliga beslutet
+    // (väntar på teamledaren eller skickades tillbaka). Handläggare och teamledare ser allt.
+    public static List<CaseEventDto> ToEventDtos(ClaimCase c, bool forWorkshop)
+    {
+        var events = c.Events.OrderBy(e => e.CreatedAt).ThenBy(e => e.Id).ToList();
+        var finalDecision = c.Status == CaseStatus.Decided
+            ? events.LastOrDefault(e => e.EventType == EventType.Decided)
+            : null;
+
+        return events.Select(e =>
+        {
+            var dto = ToDto(e);
+            var hide = forWorkshop && (e.EventType == EventType.TeamLeadReturned
+                || (e.EventType == EventType.Decided && e != finalDecision));
+            return hide ? dto with { Comment = null } : dto;
+        }).ToList();
+    }
+
     public static CaseEventDto ToDto(CaseEvent e) => new(
         e.CreatedAt,
         e.User?.Name ?? "",

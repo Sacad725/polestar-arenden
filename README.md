@@ -111,7 +111,7 @@ Vill du börja om med ny testdata? Stoppa API:t, ta bort `src/PolestarArenden.Ap
 dotnet test PolestarArenden.slnx
 ```
 
-Det finns 54 enhetstester och 90 integrationstester (med WebApplicationFactory).
+Det finns 57 enhetstester och 91 integrationstester (med WebApplicationFactory).
 Testerna går igenom acceptanskriterierna i varje story. Varje missbruksberättelse har egna tester:
 
 | MB | Vad som ska nekas | Tester |

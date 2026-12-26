@@ -164,14 +164,11 @@ public class CaseService
 
 
     // US-3.2 Historik. Samma regel som för ärendet: andra verkstäder får 404 (MB-1).
+    // Verkstaden ser inte den interna texten (Komplettering Del B, punkt 5).
     public async Task<List<CaseEventDto>> GetEventsAsync(CurrentUser user, int caseId)
     {
         var claim = await GetVisibleAsync(user, caseId);
-        return claim.Events
-            .OrderBy(e => e.CreatedAt)
-            .ThenBy(e => e.Id)
-            .Select(CaseMapper.ToDto)
-            .ToList();
+        return CaseMapper.ToEventDtos(claim, forWorkshop: user.Role == Role.Workshop);
     }
 
     private async Task<ClaimCase> GetVisibleAsync(CurrentUser user, int caseId)
