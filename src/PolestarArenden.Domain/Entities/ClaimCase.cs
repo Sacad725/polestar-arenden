@@ -121,8 +121,26 @@ public class ClaimCase
 
         // US-3.6: över 20 000 kr väntar beslutet på teamledaren innan det blir Beslutat.
         var newStatus = NeedsTeamLead(outcome, approvedAmount) ? CaseStatus.WaitingForTeamLead : CaseStatus.Decided;
-        AddEvent(handlerId, EventType.Decided, newStatus, null, now);
+
+        // Utfall, belopp och motivering sparas i historiken. Då finns beslutet kvar även om teamledaren skickar tillbaka.
+        AddEvent(handlerId, EventType.Decided, newStatus, DecisionText(outcome, approvedAmount, Decision.Motivation), now);
     }
+
+    // Texten i historiken, till exempel: "Godkänt, 30 000 kr. Motivering: Täcks av garantin."
+    private string DecisionText(DecisionOutcome outcome, decimal? approvedAmount, string motivation)
+    {
+        var result = outcome switch
+        {
+            DecisionOutcome.Approved => $"Godkänt, {FormatKr(EstimatedCost)}",
+            DecisionOutcome.PartiallyApproved => $"Delvis godkänt, {FormatKr(approvedAmount ?? 0)}",
+            _ => "Avslaget",
+        };
+        return $"{result}. Motivering: {motivation}";
+    }
+
+    // 30000 blir "30 000 kr".
+    private static string FormatKr(decimal amount) =>
+        amount.ToString("#,0", System.Globalization.CultureInfo.InvariantCulture).Replace(",", " ") + " kr";
 
     // Beloppet som Polestar betalar: hela kostnaden vid Godkänt, beloppet vid Delvis godkänt, inget vid Avslaget.
     private bool NeedsTeamLead(DecisionOutcome outcome, decimal? approvedAmount)
@@ -152,7 +170,8 @@ public class ClaimCase
 
 
     // US-3.6 och UC-6 alternativt flöde: teamledaren skickar tillbaka. Ärendet går tillbaka till samma handläggare,
-    // som kan besluta igen. Returnerar beslutet som ska tas bort. Det syns i historiken vem som gjorde vad.
+    // som kan besluta igen. Returnerar beslutet som ska tas bort från ärendet. Det första beslutets utfall,
+    // belopp och motivering finns kvar i historiken (händelsen "Beslutade").
     public Decision ReturnByTeamLead(int teamLeadId, string? comment, DateTime now)
     {
         if (Status != CaseStatus.WaitingForTeamLead || Decision == null)

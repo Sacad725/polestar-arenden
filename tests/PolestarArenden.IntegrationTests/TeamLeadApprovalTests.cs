@@ -106,6 +106,22 @@ public class TeamLeadApprovalTests : IClassFixture<TestApiFactory>
         Assert.Equal(HttpStatusCode.OK, again.StatusCode);
     }
 
+    // Komplettering Del B, punkt 4: det första beslutet finns kvar i historiken efter att teamledaren skickat tillbaka.
+    [Fact]
+    public async Task Forsta_beslutet_syns_i_historiken_efter_skicka_tillbaka()
+    {
+        var (id, aisha) = await LargeDecisionAsync();
+        var charlie = await _factory.LoginAsync(TestHelpers.Charlie);
+        (await charlie.PostAsJsonAsync($"/api/cases/{id}/teamlead-approval",
+            new { approve = false, comment = "Kontrollera kostnaden." })).EnsureSuccessStatusCode();
+
+        var events = await aisha.GetFromJsonAsync<JsonElement>($"/api/cases/{id}/events");
+
+        var first = events.EnumerateArray().Single(e => e.GetProperty("eventType").GetString() == "Decided");
+        Assert.Equal("Godkänt, 25 000 kr. Motivering: Täcks av garantin.", first.GetProperty("comment").GetString());
+        Assert.Equal("TeamLeadReturned", events.EnumerateArray().Last().GetProperty("eventType").GetString());
+    }
+
     [Fact]
     public async Task Godkanna_arende_som_inte_vantar_ger_409()
     {
