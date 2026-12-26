@@ -92,6 +92,32 @@ public class TeamLeadApprovalTests
         Assert.Equal(CaseStatus.Decided, claim.Status);
     }
 
+    // Komplettering Del B, punkt 4: det första beslutet får inte försvinna när teamledaren skickar tillbaka.
+    [Fact]
+    public void Forsta_beslutet_finns_kvar_i_historiken_nar_teamledaren_skickar_tillbaka()
+    {
+        var claim = AssignedCase(30_000);
+        claim.Decide(Aisha, DecisionOutcome.Approved, null, "Täcks av garantin.", Now);
+
+        claim.ReturnByTeamLead(Charlie, "Kontrollera kostnaden.", Now.AddHours(1));
+
+        var first = claim.Events.Single(e => e.EventType == EventType.Decided);
+        Assert.Equal(Aisha, first.UserId);
+        Assert.Equal("Godkänt, 30 000 kr. Motivering: Täcks av garantin.", first.Comment);
+    }
+
+    [Theory]
+    [InlineData(DecisionOutcome.PartiallyApproved, 12_500, "Delvis godkänt, 12 500 kr. Motivering: Del av kostnaden.")]
+    [InlineData(DecisionOutcome.Rejected, null, "Avslaget. Motivering: Del av kostnaden.")]
+    public void Historiken_far_utfall_belopp_och_motivering(DecisionOutcome outcome, int? amount, string expected)
+    {
+        var claim = AssignedCase(30_000);
+
+        claim.Decide(Aisha, outcome, amount, "Del av kostnaden.", Now);
+
+        Assert.Equal(expected, claim.Events.Last().Comment);
+    }
+
     [Fact]
     public void Godkanna_ett_arende_som_inte_vantar_nekas()
     {
